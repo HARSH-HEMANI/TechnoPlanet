@@ -1,0 +1,386 @@
+﻿
+/* =========================================
+   TECHNOPLANET - HOME PAGE
+   Featured Events
+========================================= */
+
+/* Figma placeholder before Featured Events */
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+
+.hero-section {
+    min-height: 580px;
+    background: linear-gradient( 180deg, #eef8ff 0%, #f8fcff 100% );
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+
+.hero-container {
+    width: 100%;
+    max-width: 900px;
+    padding-top: 45px;
+}
+
+
+
+/* Logos */
+
+.hero-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+}
+
+
+.rku-logo {
+    width: 130px;
+    height: auto;
+}
+
+
+.tp-logo {
+    width: 130px;
+    height: auto;
+}
+
+
+.logo-divider {
+    font-size: 35px;
+    color: #94a3b8;
+}
+
+
+
+
+
+/* Registration badge */
+
+
+.registration-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 5px 16px;
+    border: 1px solid #9bb248;
+    border-radius: 20px;
+    color: #9bb248;
+    background: white;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+
+
+/* Heading */
+
+
+.hero-title {
+    margin-top: 22px;
+    font-family: 'Poppins',sans-serif;
+    font-size: 42px;
+    line-height: 1.15;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+
+
+
+.hero-year {
+    margin-top: 5px;
+    font-family: 'Poppins',sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: #94a3b8;
+}
+
+
+
+    .hero-year span {
+        color: #9bb248;
+    }
+
+
+
+
+/* Description */
+
+
+.hero-description {
+    max-width: 560px;
+    margin: 18px auto;
+    color: #64748b;
+    font-size: 16px;
+    line-height: 26px;
+}
+
+
+
+
+/* Buttons */
+
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+
+
+.hero-btn {
+    height: 40px;
+    padding: 10px 25px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+
+    .hero-btn.primary {
+        background: #9bb248;
+        color: white;
+    }
+
+
+
+    .hero-btn.secondary {
+        border: 1px solid #9bb248;
+        color: #9bb248;
+        background: white;
+    }
+
+
+
+
+    .hero-btn:hover {
+        opacity: 0.9;
+    }
+
+/* =========================================
+   FEATURED EVENTS SECTION
+========================================= */
+
+.featured-section {
+    width: 100%;
+    padding: 64px 24px;
+    background: #f8fafc;
+}
+
+.featured-container {
+    width: 100%;
+    max-width: 1195px;
+    margin: 0 auto;
+}
+
+/* HEADER */
+
+.featured-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.featured-heading-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.featured-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 45px;
+    color: #1e293b;
+}
+
+.featured-subtitle {
+    padding-top: 4px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    color: #64748b;
+}
+
+/* VIEW ALL BUTTON */
+
+.view-all-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 20px;
+    border: 1px solid #9bb248;
+    border-radius: 8px;
+    color: #9bb248;
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+    white-space: nowrap;
+    transition: background 0.2s ease;
+}
+
+    .view-all-btn:hover {
+        background: #f5fee3;
+    }
+
+/* =========================================
+   EVENT GRID
+========================================= */
+
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 32px;
+}
+
+/* =========================================
+   EVENT CARD
+========================================= */
+
+.event-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 371px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+/* EVENT IMAGE */
+
+.event-image-wrapper {
+    width: 100%;
+    height: 180px;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: #eff6ff;
+}
+
+.event-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* CARD CONTENT */
+
+.event-card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex: 1;
+    padding: 20px;
+}
+
+.event-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16.8px;
+    font-weight: 600;
+    line-height: 25.2px;
+    color: #1e293b;
+}
+
+/* EVENT DETAILS */
+
+.event-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    height: 88px;
+    padding-top: 8px;
+    padding-bottom: 12px;
+}
+
+    .event-info p {
+        font-family: 'Inter', sans-serif;
+        font-size: 13.2px;
+        font-weight: 400;
+        line-height: 19.8px;
+        color: #64748b;
+    }
+
+    .event-info strong {
+        color: #f59e0b;
+        font-weight: 700;
+    }
+
+/* DETAILS BUTTON */
+
+.event-details-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 37px;
+    flex-shrink: 0;
+    padding: 8px 20px;
+    background: #9bb248;
+    border-radius: 10px;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 21px;
+    transition: filter 0.2s ease;
+}
+
+    .event-details-btn:hover {
+        filter: brightness(0.94);
+    }
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    .event-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+
+    .featured-section {
+        padding: 48px 16px;
+    }
+
+    .featured-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .featured-title {
+        font-size: 26px;
+        line-height: 36px;
+    }
+
+    .featured-subtitle {
+        font-size: 14px;
+    }
+
+    .event-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}

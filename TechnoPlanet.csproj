@@ -68,8 +68,11 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="content\common.css" />
+    <Content Include="content\home.css" />
     <Content Include="default.aspx" />
     <Content Include="Global.asax" />
+    <Content Include="images\rku-logo.png" />
+    <Content Include="images\technoplanet-logo.png" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -104,7 +107,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="app_data\" />
-    <Folder Include="images\" />
     <Folder Include="scripts\" />
   </ItemGroup>
   <PropertyGroup>

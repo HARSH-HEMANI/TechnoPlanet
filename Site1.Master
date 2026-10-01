@@ -1,6 +1,7 @@
-﻿<%@ Master Language="C#" AutoEventWireup="true"
+﻿
+<%@ Master Language="C#" AutoEventWireup="true"
     CodeBehind="Site1.Master.cs"
-    Inherits="TechnoPlanet.SiteMaster" %>
+    Inherits="TechnoPlanet.Site1" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -19,9 +20,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap"
           rel="stylesheet" />
 
-    <link href="<%= ResolveUrl("~/Content/common.css") %>"
+    <!-- Shared CSS -->
+    <link href="<%= ResolveUrl("~/content/common.css") %>"
           rel="stylesheet" />
 
+    <!-- Page-specific CSS -->
     <asp:ContentPlaceHolder ID="PageStyles"
         runat="server">
     </asp:ContentPlaceHolder>
@@ -32,16 +35,14 @@
 
 <form id="form1" runat="server">
 
-    <!-- NAVBAR -->
     <header class="site-navbar">
 
         <div class="navbar-container">
 
-            <!-- Brand -->
-            <a href="<%= ResolveUrl("~/Default.aspx") %>"
+            <a href="<%= ResolveUrl("~/default.aspx") %>"
                class="brand">
 
-                <img src="<%= ResolveUrl("~/Images/technoplanet-logo.png") %>"
+                <img src="<%= ResolveUrl("~/images/technoplanet-logo.png") %>"
                      alt="TechnoPlanet Logo"
                      class="brand-logo" />
 
@@ -55,48 +56,32 @@
 
             </a>
 
-            <!-- Navigation -->
             <nav class="navbar-links">
 
-                <a href="<%= ResolveUrl("~/Default.aspx") %>"
-                   class="nav-item active">
-                    Home
-                </a>
+                <a href="<%= ResolveUrl("~/default.aspx") %>"
+                   class="nav-item active">Home</a>
 
                 <a href="<%= ResolveUrl("~/Events.aspx") %>"
-                   class="nav-item">
-                    Events
-                </a>
+                   class="nav-item">Events</a>
 
                 <a href="<%= ResolveUrl("~/Results.aspx") %>"
-                   class="nav-item">
-                    Results
-                </a>
+                   class="nav-item">Results</a>
 
                 <a href="<%= ResolveUrl("~/About.aspx") %>"
-                   class="nav-item">
-                    About
-                </a>
+                   class="nav-item">About</a>
 
                 <a href="<%= ResolveUrl("~/Contact.aspx") %>"
-                   class="nav-item">
-                    Contact
-                </a>
+                   class="nav-item">Contact</a>
 
             </nav>
 
-            <!-- Authentication buttons -->
             <div class="navbar-actions">
 
                 <a href="<%= ResolveUrl("~/Login.aspx") %>"
-                   class="btn-login">
-                    Login
-                </a>
+                   class="btn-login">Login</a>
 
                 <a href="<%= ResolveUrl("~/Register.aspx") %>"
-                   class="btn-register">
-                    Register
-                </a>
+                   class="btn-register">Register</a>
 
             </div>
 
@@ -104,7 +89,6 @@
 
     </header>
 
-    <!-- PAGE CONTENT -->
     <main>
         <asp:ContentPlaceHolder ID="MainContent"
             runat="server">
