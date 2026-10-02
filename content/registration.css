@@ -1,0 +1,122 @@
+﻿.registration-page {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 24px;
+}
+
+.registration-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+    .registration-header h1 {
+        color: #1e293b;
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .registration-header p {
+        color: #64748b;
+        font-size: 16px;
+    }
+
+.registration-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.selected-event-card,
+.registration-form-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.05);
+}
+
+    .selected-event-card h2,
+    .registration-form-card h2 {
+        color: #1e293b;
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .selected-event-card h3 {
+        color: #8fa83e;
+        font-size: 20px;
+        margin-bottom: 12px;
+    }
+
+    .selected-event-card p {
+        color: #64748b;
+    }
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+    .form-group label {
+        display: block;
+        color: #334155;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+.form-control {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+    .form-control:focus {
+        outline: none;
+        border-color: #9bb248;
+        box-shadow: 0 0 0 3px rgba(155, 178, 72, 0.15);
+    }
+
+.field-error {
+    display: block;
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.validation-summary {
+    color: #dc2626;
+    background: #fef2f2;
+    padding: 12px 18px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.submit-registration-btn {
+    width: 100%;
+    padding: 14px;
+    background: #9bb248;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .submit-registration-btn:hover {
+        background: #849b38;
+    }
+
+@media (max-width: 768px) {
+    .registration-container {
+        grid-template-columns: 1fr;
+    }
+
+    .registration-header h1 {
+        font-size: 28px;
+    }
+}

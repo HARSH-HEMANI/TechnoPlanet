@@ -1,0 +1,197 @@
+﻿<%@ Page Title="Event Registration"
+    Language="C#"
+    MasterPageFile="~/Site1.Master"
+    AutoEventWireup="true"
+    CodeBehind="RegisterEvent.aspx.cs"
+    Inherits="TechnoPlanet.RegisterEvent" %>
+
+<asp:Content ID="TitleContent"
+    ContentPlaceHolderID="TitleContent"
+    runat="server">
+    Event Registration | TechnoPlanet
+</asp:Content>
+
+<asp:Content ID="PageStyles"
+    ContentPlaceHolderID="PageStyles"
+    runat="server">
+
+    <link href="<%= ResolveUrl("~/content/registration.css") %>"
+        rel="stylesheet" />
+
+</asp:Content>
+
+<asp:Content ID="MainContent"
+    ContentPlaceHolderID="MainContent"
+    runat="server">
+
+    <section class="registration-page">
+
+        <div class="registration-header">
+            <h1>Event Registration</h1>
+            <p>Register for your selected TechnoPlanet event.</p>
+        </div>
+
+        <div class="registration-container">
+
+            <!-- Selected Event -->
+            <div class="selected-event-card">
+
+                <h2>Selected Event</h2>
+
+                <h3>
+                    <asp:Label ID="lblSelectedEvent"
+                        runat="server"
+                        Text="Loading event..." />
+                </h3>
+
+                <p>
+                    Participation:
+                   
+                    <asp:Label ID="lblParticipationType"
+                        runat="server" />
+                </p>
+
+            </div>
+
+            <!-- Registration Form -->
+            <div class="registration-form-card">
+
+                <h2>Participant Details</h2>
+
+                <asp:ValidationSummary ID="vsRegistration"
+                    runat="server"
+                    ValidationGroup="Registration"
+                    CssClass="validation-summary"
+                    HeaderText="Please correct the following errors:" />
+
+                <div class="form-group">
+                    <label>Full Name</label>
+
+                    <asp:TextBox ID="txtStudentName"
+                        runat="server"
+                        CssClass="form-control"
+                        MaxLength="100"
+                        placeholder="Enter your full name" />
+
+                    <asp:RequiredFieldValidator
+                        ID="rfvStudentName"
+                        runat="server"
+                        ControlToValidate="txtStudentName"
+                        ErrorMessage="Full name is required."
+                        ValidationGroup="Registration"
+                        CssClass="field-error"
+                        Display="Dynamic" />
+                </div>
+
+                <div class="form-group">
+                    <label>Enrollment Number</label>
+
+                    <asp:TextBox ID="txtEnrollmentNo"
+                        runat="server"
+                        CssClass="form-control"
+                        MaxLength="30"
+                        placeholder="Enter enrollment number" />
+
+                    <asp:RequiredFieldValidator
+                        ID="rfvEnrollment"
+                        runat="server"
+                        ControlToValidate="txtEnrollmentNo"
+                        ErrorMessage="Enrollment number is required."
+                        ValidationGroup="Registration"
+                        CssClass="field-error"
+                        Display="Dynamic" />
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+
+                    <asp:TextBox ID="txtEmail"
+                        runat="server"
+                        CssClass="form-control"
+                        TextMode="Email"
+                        MaxLength="100"
+                        placeholder="Enter email address" />
+
+                    <asp:RequiredFieldValidator
+                        ID="rfvEmail"
+                        runat="server"
+                        ControlToValidate="txtEmail"
+                        ErrorMessage="Email is required."
+                        ValidationGroup="Registration"
+                        CssClass="field-error"
+                        Display="Dynamic" />
+
+                    <asp:RegularExpressionValidator
+                        ID="revEmail"
+                        runat="server"
+                        ControlToValidate="txtEmail"
+                        ValidationExpression="^[^@\s]+@[^@\s]+\.[^@\s]+$"
+                        ErrorMessage="Enter a valid email address."
+                        ValidationGroup="Registration"
+                        CssClass="field-error"
+                        Display="Dynamic" />
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+
+                    <asp:TextBox ID="txtPhone"
+                        runat="server"
+                        CssClass="form-control"
+                        TextMode="Phone"
+                        MaxLength="15"
+                        placeholder="Enter phone number" />
+
+                    <asp:RequiredFieldValidator
+                        ID="rfvPhone"
+                        runat="server"
+                        ControlToValidate="txtPhone"
+                        ErrorMessage="Phone number is required."
+                        ValidationGroup="Registration"
+                        CssClass="field-error"
+                        Display="Dynamic" />
+                </div>
+
+                <div class="form-group">
+                    <label>College Name</label>
+
+                    <asp:TextBox ID="txtCollegeName"
+                        runat="server"
+                        CssClass="form-control"
+                        MaxLength="150"
+                        placeholder="Enter college name" />
+
+                    <asp:RequiredFieldValidator
+                        ID="rfvCollege"
+                        runat="server"
+                        ControlToValidate="txtCollegeName"
+                        ErrorMessage="College name is required."
+                        ValidationGroup="Registration"
+                        CssClass="field-error"
+                        Display="Dynamic" />
+                </div>
+
+                <div class="form-group">
+                    <label>Team Name (For Team Events)</label>
+
+                    <asp:TextBox ID="txtTeamName"
+                        runat="server"
+                        CssClass="form-control"
+                        MaxLength="100"
+                        placeholder="Enter team name" />
+                </div>
+
+                <asp:Button ID="btnSubmitRegistration"
+                    runat="server"
+                    Text="Submit Registration"
+                    CssClass="submit-registration-btn"
+                    ValidationGroup="Registration"
+                    OnClick="btnSubmitRegistration_Click" />
+
+            </div>
+
+        </div>
+
+    </section>
+
+</asp:Content>
