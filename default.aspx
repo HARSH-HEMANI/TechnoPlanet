@@ -1,5 +1,4 @@
-﻿
-<%@ Page Title="Home"
+﻿<%@ Page Title="Home"
     Language="C#"
     MasterPageFile="~/Site1.Master"
     AutoEventWireup="true"
@@ -11,7 +10,7 @@
     runat="server">
 
     <link href="<%= ResolveUrl("~/content/home.css") %>"
-          rel="stylesheet" />
+        rel="stylesheet" />
 
 </asp:Content>
 
@@ -19,249 +18,294 @@
     ContentPlaceHolderID="MainContent"
     runat="server">
 
-<!-- HERO SECTION -->
+    <!-- HERO SECTION -->
 
-<section class="hero-section">
-
-    <div class="hero-container">
-
-        <!-- Logos -->
-        <div class="hero-logos">
-
-            <img src="<%= ResolveUrl("~/images/rku-logo.png") %>"
-                 class="rku-logo"
-                 alt="RK University" />
+    <section class="hero-section">
+        <div class="hero-container">
+            <!-- Logos -->
+            <div class="hero-logos">
+                <img src="<%= ResolveUrl("~/images/rku-logo.png") %>" class="rku-logo" alt="RK University" />
+                <span class="logo-divider">×</span>
+                <img src="<%= ResolveUrl("~/images/technoplanet-logo.png") %>" class="tp-logo" alt="TechnoPlanet" />
+            </div>
 
 
-            <span class="logo-divider">
-                ×
-            </span>
+            <!-- Registration badge -->
+            <div class="registration-badge">
+                <span>• </span>Registration Open — October 1–10, 2026
+            </div>
 
+            <!-- Main heading -->
 
-            <img src="<%= ResolveUrl("~/images/technoplanet-logo.png") %>"
-                 class="tp-logo"
-                 alt="TechnoPlanet" />
+            <h1 class="hero-title">National Level Technical<br />
+                Fest</h1>
+            <h2 class="hero-year"><span>TechnoPlanet</span> 2026 </h2>
+            <!-- Description -->
 
-        </div>
-
-
-        <!-- Registration badge -->
-
-        <div class="registration-badge">
-
-            <span>
-                •
-            </span>
-
-            Registration Open — October 1–10, 2026
-
-        </div>
-
-
-
-        <!-- Main heading -->
-
-        <h1 class="hero-title">
-
-            National Level Technical
-            <br />
-            Fest
-
-        </h1>
-
-
-        <h2 class="hero-year">
-
-            <span>
-                TechnoPlanet
-            </span>
-            2026
-
-        </h2>
-
-
-
-        <!-- Description -->
-
-        <p class="hero-description">
-
-            Where Innovation Meets Competition.
+            <p class="hero-description">
+                Where Innovation Meets Competition.
             Participate in 24+ technical events,
             compete with 2400+ students from 80+
             colleges, and showcase your skills
             at the biggest tech fest of the year.
+            </p>
 
-        </p>
-
-
-
-        <!-- Buttons -->
-
-        <div class="hero-buttons">
-
-
-            <a href="Events.aspx"
-               class="hero-btn primary">
-
-                Explore Events →
-            
-            </a>
-
-
-            <a href="Register.aspx"
-               class="hero-btn secondary">
-
-                Register Now
-
-            </a>
-
-
+            <!-- Buttons -->
+            <div class="hero-buttons">
+                <a href="Events.aspx" class="hero-btn primary">Explore Events →</a>
+                <a href="Register.aspx" class="hero-btn secondary">Register Now</a>
+            </div>
         </div>
-
-
-    </div>
-
-</section>
+    </section>
 
     <!-- FEATURED EVENTS -->
     <section class="featured-section">
-
         <div class="featured-container">
-
             <!-- Section heading -->
             <div class="featured-header">
-
                 <div class="featured-heading-group">
-
-                    <h2 class="featured-title">
-                        Featured Events
-                    </h2>
-
-                    <p class="featured-subtitle">
-                        Handpicked highlights from TechnoPlanet 2026
-                    </p>
-
+                    <h2 class="featured-title">Featured Events</h2>
+                    <p class="featured-subtitle">Handpicked highlights from TechnoPlanet 2026</p>
                 </div>
-
-                <a href="Events.aspx" class="view-all-btn">
-                    View All Events
-                </a>
-
+                <a href="Events.aspx" class="view-all-btn">View All Events</a>
             </div>
 
             <!-- Event cards -->
             <div class="event-grid">
-
                 <!-- CODESTORM -->
                 <article class="event-card">
-
                     <div class="event-image-wrapper">
-                        <img src="<%= ResolveUrl("~/images/codestorm.png") %>"
-                             alt="CodeStorm event"
-                             class="event-image" />
+                        <img src="<%= ResolveUrl("~/images/codestorm.png") %>" alt="CodeStorm event" class="event-image" />
                     </div>
-
                     <div class="event-card-body">
-
-                        <h3 class="event-title">
-                            CodeStorm 2026
-                        </h3>
-
+                        <h3 class="event-title">CodeStorm 2026</h3>
                         <div class="event-info">
-
                             <p>Sep 15, 2026</p>
-
                             <p>Lab Block A</p>
-
-                            <p>
-                                Prize Pool:
-                                <strong>₹15,000</strong>
-                            </p>
-
+                            <p>Prize Pool:<strong>₹15,000</strong></p>
                         </div>
-
-                        <a href="Events.aspx"
-                           class="event-details-btn">
-                            View Details
-                        </a>
-
+                        <a href="Events.aspx" class="event-details-btn">View Details </a>
                     </div>
-
                 </article>
 
                 <!-- INNOVATETON -->
                 <article class="event-card">
-
                     <div class="event-image-wrapper">
-                        <img src="<%= ResolveUrl("~/images/innovateton.png") %>"
-                             alt="InnovateTon event"
-                             class="event-image" />
+                        <img src="<%= ResolveUrl("~/images/innovateton.png") %>" alt="InnovateTon event" class="event-image" />
                     </div>
 
                     <div class="event-card-body">
-
-                        <h3 class="event-title">
-                            InnovateTon
-                        </h3>
-
+                        <h3 class="event-title">InnovateTon</h3>
                         <div class="event-info">
-
                             <p>Mar 16, 2025</p>
-
                             <p>Innovation Hub</p>
-
-                            <p>
-                                Prize Pool:
-                                <strong>₹10,000</strong>
-                            </p>
-
+                            <p>Prize Pool: <strong>₹10,000</strong></p>
                         </div>
-
-                        <a href="Events.aspx"
-                           class="event-details-btn">
-                            View Details
-                        </a>
-
+                        <a href="Events.aspx" class="event-details-btn">View Details</a>
                     </div>
-
                 </article>
 
                 <!-- ROBOWARS -->
                 <article class="event-card">
-
                     <div class="event-image-wrapper">
-                        <img src="<%= ResolveUrl("~/images/robowars.png") %>"
-                             alt="RoboWars event"
-                             class="event-image" />
+                        <img src="<%= ResolveUrl("~/images/robowars.png") %>" alt="RoboWars event" class="event-image" />
                     </div>
 
                     <div class="event-card-body">
-
-                        <h3 class="event-title">
-                            RoboWars 5.0
+                        <h3 class="event-title">RoboWars 5.0
                         </h3>
-
                         <div class="event-info">
-
                             <p>Mar 17, 2025</p>
-
                             <p>Workshop Area</p>
-
-                            <p>
-                                Prize Pool:
-                                <strong>₹20,000</strong>
-                            </p>
-
+                            <p>Prize Pool:<strong>₹20,000</strong></p>
                         </div>
+                        <a href="Events.aspx" class="event-details-btn">View Details</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
 
-                        <a href="Events.aspx"
-                           class="event-details-btn">
-                            View Details
-                        </a>
+    <!-- EVENT CATEGORIES SECTION -->
 
+    <section class="categories-section">
+        <div class="categories-container">
+            <div class="categories-header">
+                <h2>Event Categories</h2>
+                <p>Find events that match your passion</p>
+            </div>
+
+            <div class="category-grid">
+
+                <div class="category-card coding">
+
+                    <div class="category-icon">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h3>Coding</h3>
+                    <span>4 Events</span>
+                </div>
+
+                <div class="category-card hackathon">
+
+                    <div class="category-icon">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h3>Hackathon</h3>
+                    <span>2 Events</span>
+                </div>
+
+                <div class="category-card robotics">
+
+                    <div class="category-icon">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <h3>Robotics</h3>
+                    <span>3 Events</span>
+                </div>
+
+                <div class="category-card aiml">
+                    <div class="category-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3>AI/ML</h3>
+                    <span>3 Events</span>
+                </div>
+
+                <div class="category-card workshop">
+                    <div class="category-icon">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                    </div>
+                    <h3>Workshop</h3>
+                    <span>5 Events</span>
+                </div>
+
+                <div class="category-card gaming">
+                    <div class="category-icon">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <h3>Gaming</h3>
+                    <span>2 Events</span>
+                </div>
+
+                <div class="category-card exhibition">
+                    <div class="category-icon">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <h3>Project Exhibition</h3>
+                    <span>2 Events</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT TECHNOPLANET SECTION -->
+
+    <section class="about-section">
+        <div class="about-container">
+            <!-- Image -->
+            <div class="about-image-box">
+                <img src="<%= ResolveUrl("~/images/about-technoplanet.png") %>" alt="TechnoPlanet Event" class="about-image" />
+            </div>
+
+            <!-- Content -->
+            <div class="about-content">
+
+                <span class="about-tag">About TechnoPlanet</span>
+
+                <h2>India's Premier Student Tech Fest</h2>
+                <p>
+                    TechnoPlanet is a national-level technical
+                festival organized by the Department of
+                Information Technology. It brings together
+                the brightest engineering minds from across
+                India to compete, collaborate, and innovate.
+                </p>
+
+                <p>
+                    From competitive coding to AI challenges,
+                robotics to hackathons — TechnoPlanet offers
+                24+ events designed to challenge and inspire
+                students at every level.
+                </p>
+
+                <div class="about-stats">
+
+                    <div class="stat-box">
+                        <h3>2 Day</h3>
+                        <span>of Events</span>
                     </div>
 
-                </article>
+                    <div class="stat-box">
+                        <h3>100%</h3>
+                        <span>Free Entry</span>
+                    </div>
+                </div>
+                <a href="About.aspx" class="learn-btn">Learn More →</a>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- TESTIMONIAL SECTION -->
+
+    <section class="testimonial-section">
+
+        <div class="testimonial-container">
+
+            <div class="testimonial-header">
+                <h2>Student Testimonials</h2>
+                <p>What participants say about TechnoPlanet</p>
+            </div>
+
+            <div class="testimonial-grid">
+
+                <div class="testimonial-card">
+
+                    <div class="stars">★★★★★</div>
+
+                    <p>
+                        "TechnoPlanet gave me the platform to showcase
+                    my coding skills. Won the CodeStorm competition
+                    and got an internship offer!"
+               
+                    </p>
+
+                    <h4>Arjun Mehta</h4>
+                    <span>VJTI Mumbai</span>
+
+                </div>
+
+                <div class="testimonial-card">
+
+                    <div class="stars">★★★★★</div>
+
+                    <p>
+                        "The hackathon experience was incredible.
+                    Our team built a real product in 6 hours.
+                    The Q&A session made entry super smooth."
+               
+                    </p>
+
+                    <h4>Priya Sharma</h4>
+                    <span>NIT Surat</span>
+
+                </div>
+
+                <div class="testimonial-card">
+
+                    <div class="stars">★★★★★</div>
+
+                    <p>
+                        "Loved the organized registration process
+                    and real-time results feature is very convenient."
+               
+                    </p>
+
+                    <h4>Rahul Patel</h4>
+                    <span>IIIT Vadodara</span>
+
+                </div>
 
             </div>
 
