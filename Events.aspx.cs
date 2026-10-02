@@ -32,8 +32,8 @@ namespace TechnoPlanet
             pnlRoboWars.Visible =
                 category == "All" || category == "Technical";
 
-            pnlTechnoQuiz.Visible =
-                category == "All" || category == "Non-Technical";
+            //pnlTechnoQuiz.Visible =
+            //    category == "All" || category == "Non-Technical";
         }
 
         protected void Page_Load(object sender, EventArgs e)
