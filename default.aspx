@@ -312,5 +312,127 @@
         </div>
 
     </section>
+    <!-- ================= FAQ SECTION ================= -->
+
+    <section class="faq-section">
+
+        <div class="faq-container">
+
+            <div class="faq-header">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq-list">
+
+                <div class="faq-item">
+                    <h4>Q: Who can participate in TechnoPlanet?</h4>
+                    <p>
+                        Students from any recognized engineering college
+                    pursuing B.Tech, B.E., M.Tech, or MCA can participate.
+                    </p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Q: Is online registration mandatory?</h4>
+                    <p>
+                        Yes, all participants must register online through
+                    the portal before the registration deadline.
+                    </p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Q: How do team events work?</h4>
+                    <p>
+                        For team events, one member creates a team and shares
+                    the invite code. Others join using that code.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="faq-button-wrapper">
+                <a href="FAQ.aspx" class="faq-button">View All FAQs</a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SPONSORS SECTION -->
+<section class="sponsors-section">
+
+    <div class="sponsors-container">
+
+        <div class="sponsors-heading">
+            <h2>Our Sponsors</h2>
+        </div>
+
+        <div class="sponsors-grid">
+
+            <div class="sponsor-card">
+                <span class="sponsor-name">TechCorp</span>
+                <span class="sponsor-type">Title Sponsor</span>
+            </div>
+
+            <div class="sponsor-card">
+                <span class="sponsor-name">InnovateLabs</span>
+                <span class="sponsor-type">Gold Sponsor</span>
+            </div>
+
+            <div class="sponsor-card">
+                <span class="sponsor-name">CodeHub</span>
+                <span class="sponsor-type">Silver Sponsor</span>
+            </div>
+
+            <div class="sponsor-card">
+                <span class="sponsor-name">DevSpace</span>
+                <span class="sponsor-type">Silver Sponsor</span>
+            </div>
+
+            <div class="sponsor-card">
+                <span class="sponsor-name">CloudPro</span>
+                <span class="sponsor-type">Partner</span>
+            </div>
+
+            <div class="sponsor-card">
+                <span class="sponsor-name">StartupX</span>
+                <span class="sponsor-type">Partner</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- ================= CTA SECTION ================= -->
+
+    <section class="cta-section">
+
+        <div class="cta-container">
+
+            <h2>Ready to Compete?</h2>
+
+            <p>
+                Join thousands of students and make your mark at TechnoPlanet 2025.
+            <br />
+                Registration is free and closes March 10.
+            </p>
+
+            <div class="cta-buttons">
+
+                <a href="Register.aspx" class="cta-btn-primary">Register Now
+                </a>
+
+                <a href="Contact.aspx" class="cta-btn-secondary">Contact Us
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
 
 </asp:Content>
