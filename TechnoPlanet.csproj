@@ -68,11 +68,14 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="content\common.css" />
+    <Content Include="content\events.css" />
     <Content Include="content\home.css" />
     <Content Include="default.aspx" />
+    <Content Include="Events.aspx" />
     <Content Include="Global.asax" />
     <Content Include="images\rku-logo.png" />
     <Content Include="images\technoplanet-logo.png" />
+    <Content Include="images\technoplanet-logo1.png" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -82,6 +85,13 @@
     </Compile>
     <Compile Include="default.aspx.designer.cs">
       <DependentUpon>default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Events.aspx.cs">
+      <DependentUpon>Events.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Events.aspx.designer.cs">
+      <DependentUpon>Events.aspx</DependentUpon>
     </Compile>
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
