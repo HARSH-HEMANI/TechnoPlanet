@@ -42,30 +42,12 @@ namespace TechnoPlanet
         protected global::System.Web.UI.WebControls.LinkButton btnNonTechnical;
 
         /// <summary>
-        /// pnlCodeStorm control.
+        /// rptEvents control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlCodeStorm;
-
-        /// <summary>
-        /// pnlInnovateTon control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlInnovateTon;
-
-        /// <summary>
-        /// pnlRoboWars control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Panel pnlRoboWars;
+        protected global::System.Web.UI.WebControls.Repeater rptEvents;
     }
 }
