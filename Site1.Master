@@ -1,5 +1,4 @@
-﻿
-<%@ Master Language="C#" AutoEventWireup="true"
+﻿<%@ Master Language="C#" AutoEventWireup="true"
     CodeBehind="Site1.Master.cs"
     Inherits="TechnoPlanet.Site1" %>
 
@@ -10,19 +9,24 @@
     <meta charset="utf-8" />
 
     <meta name="viewport"
-          content="width=device-width, initial-scale=1.0" />
+        content="width=device-width, initial-scale=1.0" />
 
     <title>
         <asp:ContentPlaceHolder ID="TitleContent"
-            runat="server">TechnoPlanet</asp:ContentPlaceHolder>
+            runat="server">
+            TechnoPlanet
+        </asp:ContentPlaceHolder>
     </title>
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap"
-          rel="stylesheet" />
+        rel="stylesheet" />
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- Shared CSS -->
     <link href="<%= ResolveUrl("~/content/common.css") %>"
-          rel="stylesheet" />
+        rel="stylesheet" />
 
     <!-- Page-specific CSS -->
     <asp:ContentPlaceHolder ID="PageStyles"
@@ -33,69 +37,138 @@
 
 <body>
 
-<form id="form1" runat="server">
+    <form id="form1" runat="server">
 
-    <header class="site-navbar">
+        <header class="site-navbar">
 
-        <div class="navbar-container">
-
-            <a href="<%= ResolveUrl("~/default.aspx") %>"
-               class="brand">
-
-                <img src="<%= ResolveUrl("~/images/technoplanet-logo.png") %>"
-                     alt="TechnoPlanet Logo"
-                     class="brand-logo" />
-
-                <div class="brand-text">
-                    <span class="brand-name">TechnoPlanet</span>
-
-                    <span class="brand-tagline">
-                        Where Innovation Meets Competition
-                    </span>
-                </div>
-
-            </a>
-
-            <nav class="navbar-links">
+            <div class="navbar-container">
 
                 <a href="<%= ResolveUrl("~/default.aspx") %>"
-                   class="nav-item active">Home</a>
+                    class="brand">
 
-                <a href="<%= ResolveUrl("~/Events.aspx") %>"
-                   class="nav-item">Events</a>
+                    <img src="<%= ResolveUrl("~/images/technoplanet-logo.png") %>"
+                        alt="TechnoPlanet Logo"
+                        class="brand-logo" />
 
-                <a href="<%= ResolveUrl("~/Results.aspx") %>"
-                   class="nav-item">Results</a>
+                    <div class="brand-text">
+                        <span class="brand-name">TechnoPlanet</span>
 
-                <a href="<%= ResolveUrl("~/About.aspx") %>"
-                   class="nav-item">About</a>
+                        <span class="brand-tagline">Where Innovation Meets Competition
+                    </span>
+                    </div>
 
-                <a href="<%= ResolveUrl("~/Contact.aspx") %>"
-                   class="nav-item">Contact</a>
+                </a>
 
-            </nav>
+                <nav class="navbar-links">
 
-            <div class="navbar-actions">
+                    <a href="<%= ResolveUrl("~/default.aspx") %>"
+                        class="nav-item active">Home</a>
 
-                <a href="<%= ResolveUrl("~/Login.aspx") %>"
-                   class="btn-login">Login</a>
+                    <a href="<%= ResolveUrl("~/Events.aspx") %>"
+                        class="nav-item">Events</a>
 
-                <a href="<%= ResolveUrl("~/Register.aspx") %>"
-                   class="btn-register">Register</a>
+                    <a href="<%= ResolveUrl("~/Results.aspx") %>"
+                        class="nav-item">Results</a>
+
+                    <a href="<%= ResolveUrl("~/About.aspx") %>"
+                        class="nav-item">About</a>
+
+                    <a href="<%= ResolveUrl("~/Contact.aspx") %>"
+                        class="nav-item">Contact</a>
+
+                </nav>
+
+                <div class="navbar-actions">
+
+                    <a href="<%= ResolveUrl("~/Login.aspx") %>"
+                        class="btn-login">Login</a>
+
+                    <a href="<%= ResolveUrl("~/Register.aspx") %>"
+                        class="btn-register">Register</a>
+
+                </div>
 
             </div>
 
-        </div>
+        </header>
 
-    </header>
+        <main>
+            <asp:ContentPlaceHolder ID="MainContent"
+                runat="server">
+            </asp:ContentPlaceHolder>
+        </main>
+        <!-- Footer -->
+        <footer class="site-footer">
 
-    <main>
-        <asp:ContentPlaceHolder ID="MainContent"
-            runat="server">
-        </asp:ContentPlaceHolder>
-    </main>
+            <div class="footer-container">
 
-</form>
+                <!-- Brand -->
+                <div class="footer-brand">
+                    <img src="images/technoplanet-logo.png"
+                        alt="TechnoPlanet Logo"
+                        class="footer-logo" />
+
+                    <h3>TechnoPlanet</h3>
+
+                    <p class="footer-tagline">
+                        Where Innovation Meets Competition
+           
+                    </p>
+
+                    <p class="footer-description">
+                        National Level Technical Fest — Where Innovation Meets Competition.
+                Discover, experiment, and excel.
+           
+                    </p>
+
+                    <div class="footer-socials">
+                        <a href="#">f</a>
+                        <a href="#">in</a>
+                        <a href="#">◎</a>
+                        <a href="#">♥</a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-column">
+                    <h4>QUICK LINKS</h4>
+                    <a href="Default.aspx">Home</a>
+                    <a href="#">Events</a>
+                    <a href="#">Gallery</a>
+                    <a href="#">Results</a>
+                    <a href="#">About</a>
+                </div>
+
+                <!-- Events -->
+                <div class="footer-column">
+                    <h4>EVENTS</h4>
+                    <a href="#">Coding Competition</a>
+                    <a href="#">Hackathon</a>
+                    <a href="#">Robotics</a>
+                    <a href="#">AI Challenge</a>
+                    <a href="#">Technical Quiz</a>
+                    <a href="#">Project Exhibition</a>
+                </div>
+
+                <!-- Contact -->
+                <div class="footer-column">
+                    <h4>CONTACT</h4>
+                    <a href="mailto:technoplanet@rku.ac.in">technoplanet@rku.ac.in
+            </a>
+                    <a href="tel:+919876543210">+91 98765 43210</a>
+                    <p>Rajkot, Gujarat</p>
+                    <a href="#">FAQ</a>
+                    <a href="#">Contact Us</a>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 TechnoPlanet. All rights reserved.</p>
+            </div>
+
+        </footer>
+    </form>
 
 </body>
 </html>

@@ -228,3 +228,135 @@ a {
     }
 }
 
+/* ==============================
+   COMMON FOOTER
+================================ */
+
+.site-footer {
+    background: #1d293e;
+    color: #aab6c8;
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+}
+
+.footer-container {
+    max-width: 1280px;
+    margin: auto;
+    padding: 35px 25px 25px;
+
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 65px;
+}
+
+/* Brand Section */
+
+.footer-brand {
+    max-width: 260px;
+}
+
+.footer-logo {
+    width: 85px;
+    height: auto;
+    object-fit: contain;
+    margin-bottom: 5px;
+}
+
+.footer-brand h3 {
+    color: #ffffff;
+    font-size: 18px;
+    margin: 0 0 3px;
+}
+
+.footer-tagline {
+    font-size: 11px;
+    color: #8290a5;
+    margin-bottom: 15px;
+}
+
+.footer-description {
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+/* Footer Columns */
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.footer-column h4 {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 5px 0 7px;
+}
+
+.footer-column a,
+.footer-column p {
+    color: #aab6c8;
+    font-size: 12px;
+    text-decoration: none;
+    margin: 0;
+    transition: color 0.2s ease;
+}
+
+.footer-column a:hover {
+    color: #a1c34b;
+}
+
+/* Social Buttons */
+
+.footer-socials {
+    display: flex;
+    gap: 8px;
+}
+
+.footer-socials a {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #2b3a52;
+    color: #ffffff;
+    border-radius: 5px;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+/* Copyright */
+
+.footer-bottom {
+    border-top: 1px solid #344157;
+    padding: 12px 20px;
+    text-align: left;
+    font-size: 11px;
+    color: #aab6c8;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+    .footer-brand {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+}
