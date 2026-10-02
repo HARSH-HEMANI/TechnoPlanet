@@ -54,27 +54,47 @@
                         <span class="brand-name">TechnoPlanet</span>
 
                         <span class="brand-tagline">Where Innovation Meets Competition
-                    </span>
+                        </span>
                     </div>
 
                 </a>
 
                 <nav class="navbar-links">
 
-                    <a href="<%= ResolveUrl("~/default.aspx") %>"
-                        class="nav-item active">Home</a>
+                    <asp:HyperLink ID="lnkHome"
+                        runat="server"
+                        NavigateUrl="~/Default.aspx"
+                        CssClass="nav-item">
+        Home
+    </asp:HyperLink>
 
-                    <a href="<%= ResolveUrl("~/Events.aspx") %>"
-                        class="nav-item">Events</a>
+                    <asp:HyperLink ID="lnkEvents"
+                        runat="server"
+                        NavigateUrl="~/Events.aspx"
+                        CssClass="nav-item">
+        Events
+    </asp:HyperLink>
 
-                    <a href="<%= ResolveUrl("~/Results.aspx") %>"
-                        class="nav-item">Results</a>
+                    <asp:HyperLink ID="lnkResults"
+                        runat="server"
+                        NavigateUrl="~/Results.aspx"
+                        CssClass="nav-item">
+        Results
+    </asp:HyperLink>
 
-                    <a href="<%= ResolveUrl("~/About.aspx") %>"
-                        class="nav-item">About</a>
+                    <asp:HyperLink ID="lnkAbout"
+                        runat="server"
+                        NavigateUrl="~/About.aspx"
+                        CssClass="nav-item">
+        About
+    </asp:HyperLink>
 
-                    <a href="<%= ResolveUrl("~/Contact.aspx") %>"
-                        class="nav-item">Contact</a>
+                    <asp:HyperLink ID="lnkContact"
+                        runat="server"
+                        NavigateUrl="~/Contact.aspx"
+                        CssClass="nav-item">
+        Contact
+    </asp:HyperLink>
 
                 </nav>
 
@@ -154,7 +174,7 @@
                 <div class="footer-column">
                     <h4>CONTACT</h4>
                     <a href="mailto:technoplanet@rku.ac.in">technoplanet@rku.ac.in
-            </a>
+                    </a>
                     <a href="tel:+919876543210">+91 98765 43210</a>
                     <p>Rajkot, Gujarat</p>
                     <a href="#">FAQ</a>
