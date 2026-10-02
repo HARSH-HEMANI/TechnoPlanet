@@ -132,8 +132,9 @@
 
                             </div>
 
-                            <a href="#" class="event-btn">View Details
-                       
+                            <a href='<%# ResolveUrl("~/EventDetails.aspx?EventID=" + Eval("EventID")) %>'
+                                class="event-btn">View Details
+   
                                 <i class="fa-solid fa-arrow-right"></i>
                             </a>
 
@@ -144,6 +145,18 @@
                 </ItemTemplate>
 
             </asp:Repeater>
+
+            <asp:Panel ID="pnlNoEvents"
+                runat="server"
+                Visible="false"
+                CssClass="no-events">
+
+                <i class="fa-regular fa-calendar-xmark"></i>
+
+                <h3>No Events Found</h3>
+
+                <p>There are currently no events available in this category. Please check back later!</p>
+            </asp:Panel>
 
         </div>
     </section>

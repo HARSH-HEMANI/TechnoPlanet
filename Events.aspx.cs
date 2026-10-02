@@ -59,8 +59,12 @@ namespace TechnoPlanet
 
                         adapter.Fill(dt);
 
+                        // Bind database records to Repeater
                         rptEvents.DataSource = dt;
                         rptEvents.DataBind();
+
+                        // Show message if no events are available
+                        pnlNoEvents.Visible = (dt.Rows.Count == 0);
                     }
                 }
             }
