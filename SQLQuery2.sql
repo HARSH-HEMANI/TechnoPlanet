@@ -1,0 +1,293 @@
+﻿
+---- =========================================
+---- TABLE 1: EventCategories
+---- =========================================
+--
+--CREATE TABLE EventCategories
+--(
+--    CategoryID INT IDENTITY(1,1) PRIMARY KEY,
+--
+--    CategoryName NVARCHAR(50) NOT NULL UNIQUE,
+--
+--    Description NVARCHAR(250)
+--);
+--
+--
+---- =========================================
+---- TABLE 2: Events
+---- =========================================
+--
+--CREATE TABLE Events
+--(
+--    EventID INT IDENTITY(1,1) PRIMARY KEY,
+--
+--    CategoryID INT NOT NULL,
+--
+--    EventName NVARCHAR(100) NOT NULL,
+--
+--    Description NVARCHAR(MAX) NOT NULL,
+--
+--    EventDate DATE NOT NULL,
+--
+--    Venue NVARCHAR(100) NOT NULL,
+--
+--    PrizePool DECIMAL(10,2) NOT NULL DEFAULT 0,
+--
+--    MaxParticipants INT NOT NULL,
+--
+--    RegistrationStart DATE NOT NULL,
+--
+--    RegistrationEnd DATE NOT NULL,
+--
+--    ImagePath NVARCHAR(255),
+--
+--    EventStatus NVARCHAR(20) NOT NULL DEFAULT 'Upcoming',
+--
+--    CONSTRAINT FK_Events_Categories
+--        FOREIGN KEY (CategoryID)
+--        REFERENCES EventCategories(CategoryID),
+--
+--    CONSTRAINT CK_Events_PrizePool
+--        CHECK (PrizePool >= 0),
+--
+--    CONSTRAINT CK_Events_MaxParticipants
+--        CHECK (MaxParticipants > 0),
+--
+--    CONSTRAINT CK_Events_RegistrationDates
+--        CHECK (RegistrationEnd >= RegistrationStart),
+--
+--    CONSTRAINT CK_Events_Status
+--        CHECK (EventStatus IN
+--        ('Upcoming', 'Ongoing', 'Completed', 'Cancelled'))
+--);
+
+--USE TechnoPlanetDB;
+--GO
+--
+--INSERT INTO EventCategories (CategoryName, Description)
+--VALUES
+--(
+--    'Technical',
+--    'Technology-focused events including hackathons, coding workshops, and tech conferences.'
+--),
+--(
+--    'Non-Technical',
+--    'Networking events, business meetups, and community gatherings.'
+--);
+--GO
+
+--SELECT * FROM EventCategories;
+
+--ALTER TABLE Events
+--ADD
+--    ParticipationType NVARCHAR(20) NOT NULL DEFAULT 'Individual',
+--    TeamSize TINYINT NOT NULL DEFAULT 1,
+--    ParticipationFee DECIMAL(8,2) NOT NULL DEFAULT 0;
+--GO
+
+--SELECT COLUMN_NAME, DATA_TYPE
+--FROM INFORMATION_SCHEMA.COLUMNS
+--WHERE TABLE_NAME = 'Events';
+
+--SELECT * FROM EventCategories;
+
+--INSERT INTO Events
+--(
+--    CategoryID,
+--    EventName,
+--    Description,
+--    EventDate,
+--    Venue,
+--    PrizePool,
+--    MaxParticipants,
+--    RegistrationStart,
+--    RegistrationEnd,
+--    ImagePath,
+--    EventStatus,
+--    ParticipationType,
+--    TeamSize,
+--    ParticipationFee
+--)
+--VALUES
+--
+--(
+--    1,
+--    N'Code2Web',
+--    N'Build a responsive and dynamic website from a given problem statement. Demonstrate web development, creativity, functionality, and database connectivity.',
+--    '2027-01-15',
+--    N'To be announced',
+--    0,
+--    100,
+--    '2026-12-01',
+--    '2027-01-10',
+--    N'Images/code2web.jpg',
+--    N'Upcoming',
+--    N'Individual',
+--    1,
+--    100
+--),
+--
+--(
+--    1,
+--    N'Figma AIgnite',
+--    N'Explore digital design using Figma through creative design challenges. Showcase your creativity, design skills, and ability to develop engaging digital experiences.',
+--    '2027-01-15',
+--    N'To be announced',
+--    0,
+--    100,
+--    '2026-12-01',
+--    '2027-01-10',
+--    N'Images/figma-aignite.jpg',
+--    N'Upcoming',
+--    N'Individual',
+--    1,
+--    100
+--),
+--
+--(
+--    1,
+--    N'Code Cracker',
+--    N'Solve coding puzzles, unlock subsequent rounds, complete programming fill-in-the-blanks challenges, and demonstrate algorithm implementation skills.',
+--    '2027-01-15',
+--    N'To be announced',
+--    0,
+--    100,
+--    '2026-12-01',
+--    '2027-01-10',
+--    N'Images/code-cracker.jpg',
+--    N'Upcoming',
+--    N'Individual',
+--    1,
+--    100
+--),
+--
+--(
+--    1,
+--    N'BRIDGE-O-MANIA',
+--    N'Design and construct a paper-roll bridge using limited materials. Demonstrate structural engineering, teamwork, creativity, and load-bearing capability.',
+--    '2027-01-15',
+--    N'To be announced',
+--    0,
+--    100,
+--    '2026-12-01',
+--    '2027-01-10',
+--    N'Images/bridge-o-mania.jpg',
+--    N'Upcoming',
+--    N'Team',
+--    3,
+--    300
+--),
+--
+--(
+--    1,
+--    N'MECHNOVATE - Think. Sketch. Build. Innovate',
+--    N'Transform a real-world mechanical engineering problem into an innovative solution through idea sketching and physical prototyping.',
+--    '2027-01-15',
+--    N'To be announced',
+--    0,
+--    100,
+--    '2026-12-01',
+--    '2027-01-10',
+--    N'Images/mechnovate.jpg',
+--    N'Upcoming',
+--    N'Team',
+--    2,
+--    200
+--),
+--
+--(
+--    1,
+--    N'THERMONOVA',
+--    N'Design a thermal wall using a single or composite material and test its heat resistance under a thermal load. Explore the principles of thermal conductivity.',
+--    '2027-01-15',
+--    N'To be announced',
+--    0,
+--    100,
+--    '2026-12-01',
+--    '2027-01-10',
+--    N'Images/thermonova.jpg',
+--    N'Upcoming',
+--    N'Team',
+--    2,
+--    200
+--),
+--
+--(
+--    1,
+--    N'ROBO FOOTBALL',
+--    N'Design a manually controlled wired or wireless robot to compete in football matches. Demonstrate robot control, agility, strategy, and scoring ability.',
+--    '2027-01-15',
+--    N'To be announced',
+--    0,
+--    100,
+--    '2026-12-01',
+--    '2027-01-10',
+--    N'Images/robo-football.jpg',
+--    N'Upcoming',
+--    N'Team',
+--    4,
+--    300
+--),
+--
+--(
+--    1,
+--    N'SPEED RACER',
+--    N'Design a manually controlled robot that navigates a track containing turns and obstacles. Complete the course while maximizing performance and minimizing time.',
+--    '2027-01-15',
+--    N'To be announced',
+--    0,
+--    100,
+--    '2026-12-01',
+--    '2027-01-10',
+--    N'Images/speed-racer.jpg',
+--    N'Upcoming',
+--    N'Team',
+--    4,
+--    300
+--),
+--
+--(
+--    1,
+--    N'AI Reel Hack',
+--    N'Create a short animated reel using AI-powered tools. Combine creativity, storytelling, technical skills, and social awareness to communicate a given theme.',
+--    '2027-01-15',
+--    N'To be announced',
+--    0,
+--    100,
+--    '2026-12-01',
+--    '2027-01-10',
+--    N'Images/ai-reel-hack.jpg',
+--    N'Upcoming',
+--    N'Individual',
+--    1,
+--    150
+--),
+--
+--(
+--    1,
+--    N'APIX - The API Unlocked by AI',
+--    N'Develop a functional AI-powered solution by integrating 3–4 APIs, including at least one AI API. Demonstrate API integration, problem-solving, and prototyping.',
+--    '2027-01-15',
+--    N'To be announced',
+--    0,
+--    100,
+--    '2026-12-01',
+--    '2027-01-10',
+--    N'Images/apix.jpg',
+--    N'Upcoming',
+--    N'Individual',
+--    1,
+--    150
+--);
+--
+--GO
+
+--SELECT
+--    EventID,
+--    EventName,
+--    ParticipationType,
+--    TeamSize,
+--    ParticipationFee,
+--    EventStatus
+--FROM Events
+--ORDER BY EventID;
