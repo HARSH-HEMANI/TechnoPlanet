@@ -1,0 +1,156 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true"
+    CodeBehind="Admin.Master.cs"
+    Inherits="TechnoPlanet.Admin" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        <asp:ContentPlaceHolder ID="TitleContent" runat="server">
+            Admin Panel
+        </asp:ContentPlaceHolder>
+    </title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <link href="<%= ResolveUrl("~/content/admin.css") %>"
+        rel="stylesheet" />
+
+    <asp:ContentPlaceHolder ID="PageStyles" runat="server">
+    </asp:ContentPlaceHolder>
+
+</head>
+
+<body>
+
+    <form id="form1" runat="server">
+
+        <div class="admin-layout">
+
+            <!-- Sidebar -->
+            <aside class="admin-sidebar">
+
+                <div class="admin-brand">
+                    <div class="admin-brand-icon">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+
+                    <div>
+                        <h2>TechnoPlanet</h2>
+                        <span>Admin Panel</span>
+                    </div>
+                </div>
+
+                <nav class="admin-navigation">
+
+                    <a href="<%= ResolveUrl("~/AdminDashboard.aspx") %>"
+                       class="admin-nav-link">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                    </a>
+
+                    <a href="#" class="admin-nav-link">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Participants</span>
+                    </a>
+
+                    <a href="#" class="admin-nav-link">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <span>Events</span>
+                    </a>
+
+                    <a href="#" class="admin-nav-link">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Categories</span>
+                    </a>
+
+                    <a href="#" class="admin-nav-link">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                        <span>Registrations</span>
+                    </a>
+
+                    <a href="#" class="admin-nav-link">
+                        <i class="fa-solid fa-people-group"></i>
+                        <span>Teams</span>
+                    </a>
+
+                    <a href="#" class="admin-nav-link">
+                        <i class="fa-solid fa-bullhorn"></i>
+                        <span>Announcements</span>
+                    </a>
+
+                    <a href="#" class="admin-nav-link">
+                        <i class="fa-solid fa-handshake"></i>
+                        <span>Sponsors</span>
+                    </a>
+
+                    <a href="<%= ResolveUrl("~/AdminResults.aspx") %>"
+                       class="admin-nav-link">
+                        <i class="fa-solid fa-trophy"></i>
+                        <span>Results</span>
+                    </a>
+
+                    <a href="#" class="admin-nav-link">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>Settings</span>
+                    </a>
+
+                </nav>
+
+                <div class="admin-sidebar-bottom">
+                    <a href="<%= ResolveUrl("~/Login.aspx") %>"
+                       class="admin-logout">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+
+            </aside>
+
+            <!-- Main Area -->
+            <div class="admin-main">
+
+                <header class="admin-header">
+
+                    <h3>
+                        <asp:ContentPlaceHolder ID="HeaderTitle"
+                            runat="server">
+                            Dashboard
+                        </asp:ContentPlaceHolder>
+                    </h3>
+
+                    <div class="admin-profile">
+                        <div class="admin-avatar">AD</div>
+
+                        <div>
+                            <strong>Admin</strong>
+                            <span>TechnoPlanet</span>
+                        </div>
+                    </div>
+
+                </header>
+
+                <main class="admin-content">
+
+                    <asp:ContentPlaceHolder ID="MainContent"
+                        runat="server">
+                    </asp:ContentPlaceHolder>
+
+                </main>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</body>
+</html>
