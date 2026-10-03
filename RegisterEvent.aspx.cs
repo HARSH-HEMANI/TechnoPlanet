@@ -2,6 +2,7 @@
 using System.Data;
 using System.Data.SqlClient;
 using System.Text.RegularExpressions;
+using System.Collections.Generic;
 
 namespace TechnoPlanet
 {
@@ -11,6 +12,105 @@ namespace TechnoPlanet
             @"Data Source=(localdb)\MSSQLLocalDB;
               Initial Catalog=TechnoPlanetDB;
               Integrated Security=True;";
+
+        private class MemberInfo
+        {
+            public string Name { get; set; }
+            public string Enrollment { get; set; }
+            public string Email { get; set; }
+            public string Phone { get; set; }
+            public string College { get; set; }
+        }
+
+        //MemberInfo is a class that represents the details of a team participant.
+        //It demonstrates encapsulation by grouping related properties into a single unit,
+        //and abstraction by representing a participant through a simple object.
+        //The properties use getters and setters to access and modify the data.
+        //Inheritance and polymorphism are not explicitly used in this class.
+
+        private bool AddOptionalMember(
+    List<MemberInfo> members,
+    string name,
+    string enrollment,
+    string email,
+    string phone,
+    string college,
+    int memberNumber)
+        {
+            name = name.Trim();
+            enrollment = enrollment.Trim();
+            email = email.Trim();
+            phone = phone.Trim();
+            college = college.Trim();
+
+            // If all fields are blank, skip this optional member
+            if (string.IsNullOrWhiteSpace(name) &&
+                string.IsNullOrWhiteSpace(enrollment) &&
+                string.IsNullOrWhiteSpace(email) &&
+                string.IsNullOrWhiteSpace(phone) &&
+                string.IsNullOrWhiteSpace(college))
+            {
+                return true;
+            }
+
+            // If any field is entered, all fields are required
+            if (string.IsNullOrWhiteSpace(name) ||
+                string.IsNullOrWhiteSpace(enrollment) ||
+                string.IsNullOrWhiteSpace(email) ||
+                string.IsNullOrWhiteSpace(phone) ||
+                string.IsNullOrWhiteSpace(college))
+            {
+                ShowValidationError(
+                    "Please complete all details for Team Member " +
+                    memberNumber + ".");
+
+                return false;
+            }
+
+            if (!Regex.IsMatch(enrollment, @"^[A-Za-z0-9]+$"))
+            {
+                ShowValidationError(
+                    "Team Member " + memberNumber +
+                    " enrollment number must contain only letters and numbers.");
+
+                return false;
+            }
+
+            if (!Regex.IsMatch(email, @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
+            {
+                ShowValidationError(
+                    "Enter a valid email for Team Member " +
+                    memberNumber + ".");
+
+                return false;
+            }
+
+            if (!Regex.IsMatch(phone, @"^[0-9]{10,15}$"))
+            {
+                ShowValidationError(
+                    "Team Member " + memberNumber +
+                    " phone number must contain 10 to 15 digits.");
+
+                return false;
+            }
+
+            members.Add(new MemberInfo
+            {
+                Name = name,
+                Enrollment = enrollment,
+                Email = email,
+                Phone = phone,
+                College = college
+            });
+
+            return true;
+        }
+
+            //What this method does :         
+            //All additional fields blank → skips that member.     
+            //Some fields filled, others blank → displays an error.    
+            //Invalid enrollment, email, or phone → rejects the entry.      
+            //Complete valid details → adds the participant to our List<MemberInfo>.
 
         protected void Page_Load(object sender, EventArgs e)
         {
