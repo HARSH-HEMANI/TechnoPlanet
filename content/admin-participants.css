@@ -1,0 +1,236 @@
+﻿
+.participant-admin-page {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.participant-admin-header h2 {
+    font-size: 24px;
+    color: #263238;
+    margin: 0 0 6px;
+}
+
+.participant-admin-header p {
+    font-size: 14px;
+    color: #7b8490;
+    margin: 0;
+}
+
+/* Filters */
+.participant-filter-card {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr auto;
+    align-items: end;
+    gap: 16px;
+    background: #fff;
+    border: 1px solid #edf0f2;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.participant-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+    .participant-filter-field label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #374151;
+    }
+
+.participant-input {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #dfe3e8;
+    border-radius: 7px;
+    padding: 11px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+    .participant-input:focus {
+        border-color: #9bb248;
+    }
+
+.participant-filter-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.participant-search-btn {
+    background: #9bb248;
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 18px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.participant-reset-btn {
+    background: #eef0f2;
+    color: #374151;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 16px;
+    cursor: pointer;
+}
+
+/* Table */
+.participant-table-card {
+    background: #fff;
+    border: 1px solid #edf0f2;
+    border-radius: 12px;
+    padding: 24px;
+    overflow-x: auto;
+}
+
+.participant-table-header h3 {
+    font-size: 18px;
+    color: #263238;
+    margin: 0 0 20px;
+}
+
+.participant-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+    .participant-table th {
+        background: #f7f8f5;
+        color: #667085;
+        text-align: left;
+        padding: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .participant-table td {
+        padding: 14px;
+        border-bottom: 1px solid #edf0f2;
+        color: #374151;
+    }
+
+.participant-view-btn {
+    color: #708b2e;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.participant-message {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Details modal */
+.participant-modal-overlay {
+    position: fixed !important;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.60);
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    z-index: 99999;
+}
+
+.participant-modal-content {
+    background: #fff;
+    width: 100%;
+    max-width: 650px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    border-radius: 14px;
+    padding: 28px;
+    box-sizing: border-box;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.20);
+}
+
+    .participant-modal-content h3 {
+        font-size: 21px;
+        color: #263238;
+        margin: 0 0 22px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #edf0f2;
+    }
+
+.participant-details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.participant-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+    .participant-detail-item span {
+        font-size: 12px;
+        color: #7b8490;
+    }
+
+    .participant-detail-item strong {
+        font-size: 14px;
+        color: #263238;
+        overflow-wrap: anywhere;
+    }
+
+.participant-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 28px;
+}
+
+.participant-close-btn {
+    background: #9bb248;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 20px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@media (max-width: 900px) {
+    .participant-filter-card {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .participant-filter-actions {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .participant-filter-card {
+        grid-template-columns: 1fr;
+    }
+
+    .participant-filter-actions {
+        grid-column: auto;
+    }
+
+    .participant-modal-overlay {
+        padding: 12px;
+    }
+
+    .participant-modal-content {
+        padding: 20px;
+    }
+
+    .participant-details-grid {
+        grid-template-columns: 1fr;
+    }
+}
