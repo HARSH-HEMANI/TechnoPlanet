@@ -130,14 +130,32 @@
                             </itemtemplate>
                         </asp:TemplateField>
 
+                        <%-- Result Status --%>
+                        <asp:TemplateField HeaderText="Status">
+                            <itemtemplate>
+                                <asp:Label
+                                    ID="lblStatus"
+                                    runat="server"
+                                    Text='<%# Convert.ToBoolean(Eval("IsPublished")) ? "Published" : "Draft" %>' />
+                            </itemtemplate>
+                        </asp:TemplateField>
+
+                        <%-- Actions --%>
                         <asp:TemplateField HeaderText="Action">
                             <itemtemplate>
+
                                 <asp:Button
                                     ID="btnSaveResult"
                                     runat="server"
                                     Text="Save"
-                                    CommandName="SaveResult"
-                                    CommandArgument='<%# Container.DataItemIndex %>' />
+                                    CommandName="SaveResult" />
+
+                                <asp:Button
+                                    ID="btnTogglePublish"
+                                    runat="server"
+                                    Text='<%# Convert.ToBoolean(Eval("IsPublished")) ? "Unpublish" : "Publish" %>'
+                                    CommandName="TogglePublish" />
+
                             </itemtemplate>
                         </asp:TemplateField>
 

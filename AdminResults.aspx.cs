@@ -93,7 +93,8 @@ namespace TechnoPlanet
             Res.Position,
             Res.AwardTitle,
             Res.Score,
-            Res.Remarks
+            Res.Remarks,
+            ISNULL(Res.IsPublished, 0) AS IsPublished
 
         FROM Registrations Reg
 
@@ -131,6 +132,12 @@ namespace TechnoPlanet
         protected void gvAdminResults_RowCommand(
     object sender, GridViewCommandEventArgs e)
         {
+            if (e.CommandName == "TogglePublish")
+            {
+                TogglePublishResult(e);
+                return;
+            }
+
             if (e.CommandName != "SaveResult")
                 return;
 
@@ -276,6 +283,91 @@ namespace TechnoPlanet
             {
                 ShowResultMessage(
                     "Unable to save the result. Please try again.",
+                    false);
+            }
+        }
+
+        private void TogglePublishResult(GridViewCommandEventArgs e)
+        {
+            GridViewRow row =
+                (GridViewRow)((Control)e.CommandSource).NamingContainer;
+
+            int registrationId =
+                Convert.ToInt32(gvAdminResults.DataKeys[row.RowIndex].Value);
+
+            try
+            {
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    bool isPublished;
+
+                    string checkQuery = @"
+                SELECT IsPublished
+                FROM Results
+                WHERE RegistrationID = @RegistrationID;
+            ";
+
+                    using (SqlCommand checkCmd =
+                        new SqlCommand(checkQuery, con))
+                    {
+                        checkCmd.Parameters.Add("@RegistrationID", SqlDbType.Int)
+                            .Value = registrationId;
+
+                        object result = checkCmd.ExecuteScalar();
+
+                        if (result == null || result == DBNull.Value)
+                        {
+                            ShowResultMessage(
+                                "Please save the result before publishing.",
+                                false);
+                            return;
+                        }
+
+                        isPublished = Convert.ToBoolean(result);
+                    }
+
+                    bool newStatus = !isPublished;
+
+                    string updateQuery = @"
+                UPDATE Results
+                SET
+                    IsPublished = @IsPublished,
+                    PublishedAt =
+                        CASE
+                            WHEN @IsPublished = 1 THEN GETDATE()
+                            ELSE NULL
+                        END
+                WHERE RegistrationID = @RegistrationID;
+            ";
+
+                    using (SqlCommand updateCmd =
+                        new SqlCommand(updateQuery, con))
+                    {
+                        updateCmd.Parameters.Add("@RegistrationID", SqlDbType.Int)
+                            .Value = registrationId;
+
+                        updateCmd.Parameters.Add("@IsPublished", SqlDbType.Bit)
+                            .Value = newStatus;
+
+                        updateCmd.ExecuteNonQuery();
+                    }
+
+                    LoadResults();
+
+                    ShowResultMessage(
+                        newStatus
+                            ? "Result published successfully!"
+                            : "Result unpublished successfully!",
+                        true);
+                }
+            }
+            catch (Exception)
+            {
+                ShowResultMessage(
+                    "Unable to update publication status.",
                     false);
             }
         }
