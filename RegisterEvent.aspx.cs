@@ -63,6 +63,29 @@ namespace TechnoPlanet
 
                 con.Open();
 
+                // Check whether new registrations are enabled.
+                string settingsQuery = @"
+    SELECT TOP 1 RegistrationEnabled
+    FROM PortalSettings
+    ORDER BY SettingID;";
+
+                using (SqlCommand settingsCmd =
+                    new SqlCommand(settingsQuery, con))
+                {
+                    object registrationStatus = settingsCmd.ExecuteScalar();
+
+                    // Block registration if settings are missing or disabled.
+                    if (registrationStatus == null ||
+                        registrationStatus == DBNull.Value ||
+                        !Convert.ToBoolean(registrationStatus))
+                    {
+                        ShowValidationError(
+                            "New registrations are currently closed. Please try again later.");
+
+                        return;
+                    }
+                }
+
                 using (SqlDataReader reader = cmd.ExecuteReader())
                 {
                     if (reader.Read())
