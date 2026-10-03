@@ -12,6 +12,7 @@
     <title>
         <asp:ContentPlaceHolder ID="TitleContent" runat="server">
             Admin Panel
+       
         </asp:ContentPlaceHolder>
     </title>
 
@@ -49,56 +50,75 @@
                     </div>
                 </div>
 
+
                 <nav class="admin-navigation">
 
+                    <!-- Dashboard -->
                     <a href="<%= ResolveUrl("~/AdminDashboard.aspx") %>"
-                       class="admin-nav-link">
+                        class="admin-nav-link">
                         <i class="fa-solid fa-chart-pie"></i>
                         <span>Dashboard</span>
                     </a>
 
-                    <a href="#" class="admin-nav-link">
+                    <!-- Participants -->
+                    <a href="<%= ResolveUrl("~/AdminParticipants.aspx") %>"
+                        class="admin-nav-link">
                         <i class="fa-solid fa-users"></i>
                         <span>Participants</span>
                     </a>
 
-                    <a href="#" class="admin-nav-link">
+                    <!-- Events -->
+                    <a href="<%= ResolveUrl("~/AdminEvents.aspx") %>"
+                        class="admin-nav-link">
                         <i class="fa-solid fa-calendar-days"></i>
                         <span>Events</span>
                     </a>
 
-                    <a href="#" class="admin-nav-link">
+                    <!-- Categories -->
+                    <a href="<%= ResolveUrl("~/AdminCategories.aspx") %>"
+                        class="admin-nav-link">
                         <i class="fa-solid fa-layer-group"></i>
                         <span>Categories</span>
                     </a>
 
-                    <a href="#" class="admin-nav-link">
+                    <!-- Registrations -->
+                    <a href="<%= ResolveUrl("~/AdminRegistrations.aspx") %>"
+                        class="admin-nav-link">
                         <i class="fa-solid fa-clipboard-list"></i>
                         <span>Registrations</span>
                     </a>
 
-                    <a href="#" class="admin-nav-link">
+                    <!-- Teams -->
+                    <a href="<%= ResolveUrl("~/AdminTeams.aspx") %>"
+                        class="admin-nav-link">
                         <i class="fa-solid fa-people-group"></i>
                         <span>Teams</span>
                     </a>
 
-                    <a href="#" class="admin-nav-link">
+                    <!-- Announcements -->
+                    <a href="<%= ResolveUrl("~/AdminAnnouncements.aspx") %>"
+                        class="admin-nav-link">
                         <i class="fa-solid fa-bullhorn"></i>
                         <span>Announcements</span>
                     </a>
 
-                    <a href="#" class="admin-nav-link">
+                    <!-- Sponsors -->
+                    <a href="<%= ResolveUrl("~/AdminSponsors.aspx") %>"
+                        class="admin-nav-link">
                         <i class="fa-solid fa-handshake"></i>
                         <span>Sponsors</span>
                     </a>
 
+                    <!-- Results -->
                     <a href="<%= ResolveUrl("~/AdminResults.aspx") %>"
-                       class="admin-nav-link">
+                        class="admin-nav-link">
                         <i class="fa-solid fa-trophy"></i>
                         <span>Results</span>
                     </a>
 
-                    <a href="#" class="admin-nav-link">
+                    <!-- Settings -->
+                    <a href="<%= ResolveUrl("~/AdminSettings.aspx") %>"
+                        class="admin-nav-link">
                         <i class="fa-solid fa-gear"></i>
                         <span>Settings</span>
                     </a>
@@ -107,7 +127,7 @@
 
                 <div class="admin-sidebar-bottom">
                     <a href="<%= ResolveUrl("~/Login.aspx") %>"
-                       class="admin-logout">
+                        class="admin-logout">
                         <i class="fa-solid fa-right-from-bracket"></i>
                         <span>Logout</span>
                     </a>
@@ -124,6 +144,7 @@
                         <asp:ContentPlaceHolder ID="HeaderTitle"
                             runat="server">
                             Dashboard
+                       
                         </asp:ContentPlaceHolder>
                     </h3>
 
