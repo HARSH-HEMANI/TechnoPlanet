@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Data;
 using System.Data.SqlClient;
+using System.Text.RegularExpressions;
 
 namespace TechnoPlanet
 {
@@ -23,7 +24,6 @@ namespace TechnoPlanet
         {
             int eventId;
 
-            // Validate EventID from URL
             if (!int.TryParse(Request.QueryString["EventID"], out eventId)
                 || eventId <= 0)
             {
@@ -32,7 +32,7 @@ namespace TechnoPlanet
             }
 
             string query = @"
-                SELECT EventName, ParticipationType
+                SELECT EventName, ParticipationType, TeamSize
                 FROM Events
                 WHERE EventID = @EventID;";
 
@@ -58,6 +58,18 @@ namespace TechnoPlanet
                             lblParticipationType.Text =
                                 Server.HtmlEncode(
                                     reader["ParticipationType"].ToString());
+                            int teamSize = Convert.ToInt32(reader["TeamSize"]);
+
+                            bool isTeamEvent =
+                                string.Equals(
+                                    reader["ParticipationType"].ToString(),
+                                    "Team",
+                                    StringComparison.OrdinalIgnoreCase);
+
+                            // Show additional member fields according to team size
+                            pnlMember2.Visible = isTeamEvent && teamSize >= 2;
+                            pnlMember3.Visible = isTeamEvent && teamSize >= 3;
+                            pnlMember4.Visible = isTeamEvent && teamSize >= 4;
                         }
                         else
                         {
@@ -66,6 +78,298 @@ namespace TechnoPlanet
                     }
                 }
             }
+        }
+
+        protected void btnSubmitRegistration_Click(object sender, EventArgs e)
+        {
+            lblServerMessage.Visible = false;
+
+            Page.Validate("Registration");
+
+            if (!Page.IsValid)
+            {
+                return;
+            }
+
+            string name = txtStudentName.Text.Trim();
+            string enrollment = txtEnrollmentNo.Text.Trim();
+            string email = txtEmail.Text.Trim();
+            string phone = txtPhone.Text.Trim();
+            string college = txtCollegeName.Text.Trim();
+            string teamName = txtTeamName.Text.Trim();
+
+            // C# server-side validation
+
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                ShowValidationError("Full name is required.");
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(enrollment))
+            {
+                ShowValidationError("Enrollment number is required.");
+                return;
+            }
+
+            if (!Regex.IsMatch(enrollment, @"^[A-Za-z0-9]+$"))
+            {
+                ShowValidationError(
+                    "Enrollment number can contain only letters and numbers.");
+                return;
+            }
+
+            if (!Regex.IsMatch(email,
+                @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
+            {
+                ShowValidationError("Enter a valid email address.");
+                return;
+            }
+
+            if (!Regex.IsMatch(phone, @"^[0-9]{10,15}$"))
+            {
+                ShowValidationError(
+                    "Phone number must contain 10 to 15 digits.");
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(college))
+            {
+                ShowValidationError("College name is required.");
+                return;
+            }
+
+            int eventId;
+
+            if (!int.TryParse(Request.QueryString["EventID"], out eventId)
+                || eventId <= 0)
+            {
+                ShowValidationError("Invalid event selection.");
+                return;
+            }
+
+            try
+            {
+                using (SqlConnection con =
+                    new SqlConnection(connectionString))
+                {
+                    con.Open();
+
+                    // Verify event and get participation type
+                    string eventQuery = @"
+                        SELECT ParticipationType
+                        FROM Events
+                        WHERE EventID = @EventID;";
+
+                    string participationType;
+
+                    using (SqlCommand eventCmd =
+                        new SqlCommand(eventQuery, con))
+                    {
+                        eventCmd.Parameters.Add(
+                            "@EventID", SqlDbType.Int).Value = eventId;
+
+                        object result = eventCmd.ExecuteScalar();
+
+                        if (result == null)
+                        {
+                            ShowValidationError(
+                                "Selected event does not exist.");
+                            return;
+                        }
+
+                        participationType = result.ToString();
+                    }
+
+                    // Check whether participant already registered for this event
+
+                    string duplicateQuery = @"
+                                  SELECT COUNT(*)
+                                  FROM Registrations r
+                                  INNER JOIN TeamMembers tm
+                                      ON r.RegistrationID = tm.RegistrationID
+                                  WHERE r.EventID = @EventID
+                                    AND tm.EnrollmentNo = @EnrollmentNo;";
+
+                    using (SqlCommand duplicateCmd =
+                        new SqlCommand(duplicateQuery, con))
+                    {
+                        duplicateCmd.Parameters.Add(
+                            "@EventID", SqlDbType.Int).Value = eventId;
+
+                        duplicateCmd.Parameters.Add(
+                            "@EnrollmentNo", SqlDbType.NVarChar, 30).Value =
+                            enrollment;
+
+                        int existingRegistration =
+                            Convert.ToInt32(duplicateCmd.ExecuteScalar());
+
+                        if (existingRegistration > 0)
+                        {
+                            ShowValidationError(
+                                "You have already registered for this event.");
+
+                            return;
+                        }
+                    }
+
+
+                    bool isTeamEvent =
+                        string.Equals(
+                            participationType,
+                            "Team",
+                            StringComparison.OrdinalIgnoreCase);
+
+                    if (isTeamEvent &&
+                        string.IsNullOrWhiteSpace(teamName))
+                    {
+                        ShowValidationError(
+                            "Team name is required for team events.");
+                        return;
+                    }
+
+                    if (!isTeamEvent)
+                    {
+                        teamName = null;
+                    }
+
+                    using (SqlTransaction transaction =
+                        con.BeginTransaction())
+                    {
+                        try
+                        {
+                            // Step 1: Insert registration
+
+                            string registrationQuery = @"
+                                INSERT INTO Registrations
+                                    (EventID, TeamName)
+                                VALUES
+                                    (@EventID, @TeamName);
+
+                                SELECT CAST(SCOPE_IDENTITY() AS INT);";
+
+                            int registrationId;
+
+                            using (SqlCommand cmd =
+                                new SqlCommand(
+                                    registrationQuery,
+                                    con,
+                                    transaction))
+                            {
+                                cmd.Parameters.Add(
+                                    "@EventID",
+                                    SqlDbType.Int).Value = eventId;
+
+                                cmd.Parameters.Add(
+                                    "@TeamName",
+                                    SqlDbType.NVarChar,
+                                    100).Value =
+                                    (object)teamName ?? DBNull.Value;
+
+                                registrationId =
+                                    Convert.ToInt32(
+                                        cmd.ExecuteScalar());
+                            }
+
+                            // Step 2: Insert participant
+
+                            string memberQuery = @"
+                                INSERT INTO TeamMembers
+                                (
+                                    RegistrationID,
+                                    StudentName,
+                                    EnrollmentNo,
+                                    Email,
+                                    Phone,
+                                    CollegeName,
+                                    IsLeader
+                                )
+                                VALUES
+                                (
+                                    @RegistrationID,
+                                    @StudentName,
+                                    @EnrollmentNo,
+                                    @Email,
+                                    @Phone,
+                                    @CollegeName,
+                                    @IsLeader
+                                );";
+
+                            using (SqlCommand cmd =
+                                new SqlCommand(
+                                    memberQuery,
+                                    con,
+                                    transaction))
+                            {
+                                cmd.Parameters.Add(
+                                    "@RegistrationID",
+                                    SqlDbType.Int).Value =
+                                    registrationId;
+
+                                cmd.Parameters.Add(
+                                    "@StudentName",
+                                    SqlDbType.NVarChar,
+                                    100).Value = name;
+
+                                cmd.Parameters.Add(
+                                    "@EnrollmentNo",
+                                    SqlDbType.NVarChar,
+                                    30).Value = enrollment;
+
+                                cmd.Parameters.Add(
+                                    "@Email",
+                                    SqlDbType.NVarChar,
+                                    100).Value = email;
+
+                                cmd.Parameters.Add(
+                                    "@Phone",
+                                    SqlDbType.NVarChar,
+                                    15).Value = phone;
+
+                                cmd.Parameters.Add(
+                                    "@CollegeName",
+                                    SqlDbType.NVarChar,
+                                    150).Value = college;
+
+                                cmd.Parameters.Add(
+                                    "@IsLeader",
+                                    SqlDbType.Bit).Value = true;
+
+                                cmd.ExecuteNonQuery();
+                            }
+
+                            // Both inserts succeeded
+                            transaction.Commit();
+
+                            lblServerMessage.Text =
+                                "Registration completed successfully!";
+
+                            lblServerMessage.Visible = true;
+
+                            lblServerMessage.ForeColor =
+                                System.Drawing.Color.Green;
+                        }
+                        catch
+                        {
+                            transaction.Rollback();
+                            throw;
+                        }
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                ShowValidationError(
+                    "Unable to complete registration. Please try again.");
+            }
+        }
+
+        private void ShowValidationError(string message)
+        {
+            lblServerMessage.Text = Server.HtmlEncode(message);
+            lblServerMessage.Visible = true;
+            lblServerMessage.ForeColor =
+                System.Drawing.Color.Red;
         }
 
         private void ShowInvalidEvent()

@@ -58,6 +58,11 @@
 
                 <h2>Participant Details</h2>
 
+                <asp:Label ID="lblServerMessage"
+                    runat="server"
+                    Visible="false"
+                    CssClass="field-error" />
+
                 <asp:ValidationSummary ID="vsRegistration"
                     runat="server"
                     ValidationGroup="Registration"
@@ -180,6 +185,110 @@
                         MaxLength="100"
                         placeholder="Enter team name" />
                 </div>
+
+                <!-- Additional Team Members -->
+
+                <asp:Panel ID="pnlMember2" runat="server" Visible="false">
+                    <h3>Team Member 2</h3>
+
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <asp:TextBox ID="txtMember2Name" runat="server"
+                            CssClass="form-control" MaxLength="100" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Enrollment Number</label>
+                        <asp:TextBox ID="txtMember2Enrollment" runat="server"
+                            CssClass="form-control" MaxLength="30" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <asp:TextBox ID="txtMember2Email" runat="server"
+                            CssClass="form-control" MaxLength="100" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <asp:TextBox ID="txtMember2Phone" runat="server"
+                            CssClass="form-control" MaxLength="15" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>College</label>
+                        <asp:TextBox ID="txtMember2College" runat="server"
+                            CssClass="form-control" MaxLength="150" />
+                    </div>
+                </asp:Panel>
+
+                <asp:Panel ID="pnlMember3" runat="server" Visible="false">
+                    <h3>Team Member 3</h3>
+
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <asp:TextBox ID="txtMember3Name" runat="server"
+                            CssClass="form-control" MaxLength="100" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Enrollment Number</label>
+                        <asp:TextBox ID="txtMember3Enrollment" runat="server"
+                            CssClass="form-control" MaxLength="30" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <asp:TextBox ID="txtMember3Email" runat="server"
+                            CssClass="form-control" MaxLength="100" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <asp:TextBox ID="txtMember3Phone" runat="server"
+                            CssClass="form-control" MaxLength="15" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>College</label>
+                        <asp:TextBox ID="txtMember3College" runat="server"
+                            CssClass="form-control" MaxLength="150" />
+                    </div>
+                </asp:Panel>
+
+                <asp:Panel ID="pnlMember4" runat="server" Visible="false">
+                    <h3>Team Member 4</h3>
+
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <asp:TextBox ID="txtMember4Name" runat="server"
+                            CssClass="form-control" MaxLength="100" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Enrollment Number</label>
+                        <asp:TextBox ID="txtMember4Enrollment" runat="server"
+                            CssClass="form-control" MaxLength="30" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <asp:TextBox ID="txtMember4Email" runat="server"
+                            CssClass="form-control" MaxLength="100" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <asp:TextBox ID="txtMember4Phone" runat="server"
+                            CssClass="form-control" MaxLength="15" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>College</label>
+                        <asp:TextBox ID="txtMember4College" runat="server"
+                            CssClass="form-control" MaxLength="150" />
+                    </div>
+                </asp:Panel>
 
                 <asp:Button ID="btnSubmitRegistration"
                     runat="server"
