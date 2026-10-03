@@ -1,0 +1,166 @@
+﻿.settings-page {
+    max-width: 1100px;
+}
+
+.settings-heading {
+    margin-bottom: 28px;
+}
+
+    .settings-heading h1 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 8px;
+    }
+
+    .settings-heading p {
+        color: #64748b;
+        font-size: 15px;
+    }
+
+.settings-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 26px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+.settings-card-heading {
+    margin-bottom: 24px;
+}
+
+    .settings-card-heading h2 {
+        font-size: 19px;
+        font-weight: 650;
+        color: #1e293b;
+        margin-bottom: 6px;
+    }
+
+    .settings-card-heading p {
+        font-size: 14px;
+        color: #64748b;
+    }
+
+.settings-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.settings-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+    .settings-field label {
+        font-size: 14px;
+        font-weight: 600;
+        color: #334155;
+    }
+
+.settings-input {
+    width: 100%;
+    height: 44px;
+    padding: 0 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #1e293b;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+    .settings-input:focus {
+        border-color: #9bb248;
+        box-shadow: 0 0 0 3px rgba(155, 178, 72, 0.13);
+    }
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.registration-setting {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+    .registration-setting h3 {
+        font-size: 15px;
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 6px;
+    }
+
+    .registration-setting p {
+        font-size: 13px;
+        color: #64748b;
+    }
+
+.settings-checkbox {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 25px;
+}
+
+.settings-save-btn {
+    background: #9bb248;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+    .settings-save-btn:hover {
+        background: #879d3c;
+    }
+
+.settings-message {
+    display: block;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+@media (max-width: 700px) {
+    .settings-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .settings-card {
+        padding: 20px;
+    }
+
+    .registration-setting {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .settings-actions {
+        justify-content: stretch;
+    }
+
+    .settings-save-btn {
+        width: 100%;
+    }
+}
