@@ -126,7 +126,7 @@
                 </nav>
 
                 <div class="admin-sidebar-bottom">
-                    <a href="<%= ResolveUrl("~/Login.aspx") %>"
+                    <a href="<%= ResolveUrl("~/Default.aspx") %>"
                         class="admin-logout">
                         <i class="fa-solid fa-right-from-bracket"></i>
                         <span>Logout</span>
