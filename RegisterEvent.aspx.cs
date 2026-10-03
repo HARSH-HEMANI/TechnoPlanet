@@ -586,15 +586,11 @@ namespace TechnoPlanet
                                 }
                             }
 
-                            // Commit only after all inserts succeed.
+                            //Commit only after all inserts succeed.
                             transaction.Commit();
 
-                            lblServerMessage.Text =
-                                "Registration completed successfully!";
-
-                            lblServerMessage.Visible = true;
-                            lblServerMessage.ForeColor =
-                                System.Drawing.Color.Green;
+                            // Show success modal after database commit.
+                            ShowRegistrationSuccess(registrationId, eventId);
                         }
                         catch
                         {
@@ -604,6 +600,7 @@ namespace TechnoPlanet
                         }
                     }
                 }
+
             }
             catch (Exception)
             {
@@ -628,5 +625,67 @@ namespace TechnoPlanet
 
             btnSubmitRegistration.Enabled = false;
         }
+
+
+        private void ShowRegistrationSuccess(int registrationId, int eventId)
+        {
+            string query = @"
+        SELECT
+            E.EventName,
+            C.CategoryName,
+            E.EventDate,
+            E.Venue,
+            E.ParticipationFee
+        FROM Events E
+        INNER JOIN EventCategories C
+            ON E.CategoryID = C.CategoryID
+        WHERE E.EventID = @EventID;";
+
+            using (SqlConnection con = new SqlConnection(connectionString))
+            using (SqlCommand cmd = new SqlCommand(query, con))
+            {
+                cmd.Parameters.Add("@EventID", SqlDbType.Int).Value = eventId;
+
+                con.Open();
+
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        string eventName = reader["EventName"].ToString();
+
+                        lblSuccessCategory.Text =
+                            Server.HtmlEncode(reader["CategoryName"].ToString());
+
+                        lblSuccessHeaderEvent.Text =
+                            Server.HtmlEncode(eventName);
+
+                        lblSuccessMessageEvent.Text =
+                            Server.HtmlEncode(eventName);
+
+                        lblSuccessEventName.Text =
+                            Server.HtmlEncode(eventName);
+
+                        lblSuccessRegistrationID.Text =
+                            registrationId.ToString();
+
+                        lblSuccessEventDate.Text =
+                            Convert.ToDateTime(reader["EventDate"])
+                                .ToString("dd MMM yyyy");
+
+                        lblSuccessVenue.Text =
+                            Server.HtmlEncode(reader["Venue"].ToString());
+
+                        lblSuccessFee.Text =
+                            "₹" + Convert.ToDecimal(reader["ParticipationFee"])
+                                .ToString("N2");
+                    }
+                }
+            }
+
+            pnlSuccessModal.Visible = true;
+        }
     }
+
+
 }

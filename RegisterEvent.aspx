@@ -303,4 +303,107 @@
 
     </section>
 
+    <!-- Registration Success Modal -->
+    <asp:Panel ID="pnlSuccessModal" runat="server"
+        CssClass="success-overlay"
+        Visible="false">
+
+        <div class="success-modal">
+
+            <!-- Header -->
+            <div class="success-header">
+                <div>
+                    <h2>Registration Complete</h2>
+
+                    <div class="event-heading">
+                        <asp:Label ID="lblSuccessCategory"
+                            runat="server"
+                            CssClass="event-category" />
+
+                        <asp:Label ID="lblSuccessHeaderEvent"
+                            runat="server"
+                            CssClass="event-header-name" />
+                    </div>
+                </div>
+
+                <a href="Events.aspx" class="close-modal"
+                    aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </a>
+            </div>
+
+            <!-- Success Content -->
+            <div class="success-content">
+
+                <div class="success-check">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+
+                <h1>You're Registered!</h1>
+
+                <p class="success-description">
+                    Your spot for
+               
+                <strong>
+                    <asp:Label ID="lblSuccessMessageEvent"
+                        runat="server" />
+                </strong>
+                    is confirmed. Show your Registration ID at the event venue.
+           
+                </p>
+
+                <!-- Registration ID -->
+                <div class="registration-id-card">
+                    <span>REGISTRATION ID</span>
+
+                    <asp:Label ID="lblSuccessRegistrationID"
+                        runat="server"
+                        CssClass="registration-id" />
+                </div>
+
+                <!-- Event Details -->
+                <div class="event-details-grid">
+
+                    <div class="detail-item">
+                        <span>EVENT</span>
+                        <strong>
+                            <asp:Label ID="lblSuccessEventName"
+                                runat="server" />
+                        </strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>DATE</span>
+                        <strong>
+                            <asp:Label ID="lblSuccessEventDate"
+                                runat="server" />
+                        </strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>VENUE</span>
+                        <strong>
+                            <asp:Label ID="lblSuccessVenue"
+                                runat="server" />
+                        </strong>
+                    </div>
+
+                    <div class="detail-item">
+                        <span>REGISTRATION FEE</span>
+                        <strong>
+                            <asp:Label ID="lblSuccessFee"
+                                runat="server" />
+                        </strong>
+                    </div>
+
+                </div>
+
+                <a href="Events.aspx" class="done-button">Done
+            </a>
+
+            </div>
+
+        </div>
+
+    </asp:Panel>
 </asp:Content>
