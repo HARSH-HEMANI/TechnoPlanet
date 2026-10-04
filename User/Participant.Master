@@ -76,7 +76,7 @@
             </asp:HyperLink>
 
             <asp:HyperLink ID="lnkSchedule" runat="server"
-                NavigateUrl="~/User/ParticipantSchedule.aspx"
+                NavigateUrl="~/User/MySchedule.aspx"
                 CssClass="nav-link">
                 <i class="fa-solid fa-calendar-check"></i>
                 <span>My Schedule</span>

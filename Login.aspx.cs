@@ -1,15 +1,20 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
+using System.Data;
 using System.Data.SqlClient;
+using System.Web.UI;
 
 namespace TechnoPlanet
 {
     public partial class Login : System.Web.UI.Page
     {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (!IsPostBack)
+            {
+                ApplyRoleSettings();
+            }
+        }
+
         protected void btnLogin_Click(object sender, EventArgs e)
         {
             if (!Page.IsValid)
@@ -24,14 +29,16 @@ namespace TechnoPlanet
 
             using (SqlConnection con = new SqlConnection(connectionString))
             {
-                string query = @"SELECT UserID, FullName, Email, PasswordHash,
-                                UserRole, IsActive
-                         FROM Users
-                         WHERE Email = @Email";
+                string query = @"
+                    SELECT UserID, FullName, Email, PasswordHash,
+                           UserRole, IsActive
+                    FROM dbo.Users
+                    WHERE Email = @Email";
 
                 using (SqlCommand cmd = new SqlCommand(query, con))
                 {
-                    cmd.Parameters.AddWithValue("@Email", email);
+                    cmd.Parameters.Add("@Email", SqlDbType.NVarChar, 100)
+                        .Value = email;
 
                     con.Open();
 
@@ -39,33 +46,44 @@ namespace TechnoPlanet
                     {
                         if (!dr.Read())
                         {
-                            lblMessage.Text = "Invalid email or password.";
+                            lblMessage.Text =
+                                "Invalid email or password.";
                             return;
                         }
 
-                        string storedHash = dr["PasswordHash"].ToString();
-                        string actualRole = dr["UserRole"].ToString();
-                        bool isActive = Convert.ToBoolean(dr["IsActive"]);
+                        string storedHash =
+                            dr["PasswordHash"].ToString();
 
-                        if (!PasswordHasher.VerifyPassword(password, storedHash))
+                        string actualRole =
+                            dr["UserRole"].ToString();
+
+                        bool isActive =
+                            Convert.ToBoolean(dr["IsActive"]);
+
+                        if (!PasswordHasher.VerifyPassword(
+                            password, storedHash))
                         {
-                            lblMessage.Text = "Invalid email or password.";
+                            lblMessage.Text =
+                                "Invalid email or password.";
                             return;
                         }
 
                         if (!isActive)
                         {
-                            lblMessage.Text = "Your account is inactive.";
+                            lblMessage.Text =
+                                "Your account is inactive.";
                             return;
                         }
 
                         if (actualRole != selectedRole)
                         {
-                            lblMessage.Text = "Selected role does not match your account.";
+                            lblMessage.Text =
+                                "Selected role does not match your account.";
                             return;
                         }
 
-                        Session["UserID"] = dr["UserID"];
+                        // Create session
+                        Session["UserID"] = Convert.ToInt32(dr["UserID"]);
                         Session["FullName"] = dr["FullName"].ToString();
                         Session["Email"] = dr["Email"].ToString();
                         Session["UserRole"] = actualRole;
@@ -73,20 +91,15 @@ namespace TechnoPlanet
                 }
             }
 
+            // Redirect according to account role
             if (selectedRole == "Admin")
             {
-                Response.Redirect("AdminDashboard.aspx");
+                Response.Redirect("~/AdminDashboard.aspx");
             }
-            else
+            else if (selectedRole == "Student" ||
+                     selectedRole == "Coordinator")
             {
-                Response.Redirect("default.aspx");
-            }
-        }
-        protected void Page_Load(object sender, EventArgs e)
-        {
-            if (!IsPostBack)
-            {
-                ApplyRoleSettings();
+                Response.Redirect("~/User/UserDashboard.aspx");
             }
         }
 
@@ -98,7 +111,8 @@ namespace TechnoPlanet
 
         private void ApplyRoleSettings()
         {
-            bool isParticipant = rblLoginRole.SelectedValue == "Student";
+            bool isParticipant =
+                rblLoginRole.SelectedValue == "Student";
 
             pnlForgotPassword.Visible = isParticipant;
             pnlRegisterPrompt.Visible = isParticipant;
