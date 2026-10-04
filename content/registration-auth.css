@@ -1,0 +1,235 @@
+﻿* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #F8FAFC;
+    font-family: 'Inter', sans-serif;
+    color: #334155;
+}
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 16px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 500px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 28px 32px 24px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.03);
+}
+
+.brand {
+    text-align: center;
+    margin-bottom: 26px;
+}
+
+.brand-logo {
+    height: 75px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+    .brand-logo img {
+        max-width: 180px;
+        max-height: 75px;
+        object-fit: contain;
+    }
+
+.brand-subtitle {
+    color: #64748B;
+    font-size: 13px;
+    margin: 8px 0 18px;
+}
+
+.step-title {
+    display: block;
+    font-size: 12px;
+    color: #64748B;
+    margin-top: 12px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin-bottom: 15px;
+}
+
+    .form-group label {
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 7px;
+        color: #334155;
+    }
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.form-control {
+    width: 100%;
+    height: 42px;
+    padding: 0 13px;
+    border: 1px solid #E2E8F0;
+    border-radius: 7px;
+    background: #F8FAFC;
+    color: #334155;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+    .form-control::placeholder {
+        color: #94A3B8;
+    }
+
+    .form-control:focus {
+        border-color: #9BB248;
+        box-shadow: 0 0 0 3px rgba(155, 178, 72, 0.12);
+        background: #FFFFFF;
+    }
+
+.primary-btn,
+.secondary-btn {
+    min-height: 42px;
+    border-radius: 7px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.primary-btn {
+    width: 100%;
+    border: 1px solid #91AA3D;
+    background: #91AA3D;
+    color: #FFFFFF;
+}
+
+    .primary-btn:hover {
+        background: #7F9832;
+        border-color: #7F9832;
+    }
+
+.button-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+    .button-row .primary-btn,
+    .button-row .secondary-btn {
+        flex: 1;
+    }
+
+.secondary-btn {
+    background: #FFFFFF;
+    color: #829C36;
+    border: 1px solid #C9D7A0;
+}
+
+    .secondary-btn:hover {
+        background: #F7F9F0;
+    }
+
+.error {
+    display: block;
+    color: #DC2626;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.terms {
+    display: flex;
+    align-items: flex-start;
+    margin: 8px 0 12px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #64748B;
+}
+
+    .terms input {
+        margin: 3px 7px 0 0;
+        accent-color: #91AA3D;
+    }
+
+.message {
+    display: block;
+    color: #DC2626;
+    font-size: 12px;
+    margin: 8px 0;
+    text-align: center;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 12px;
+    color: #64748B;
+}
+
+    .auth-footer a,
+    .back-link {
+        color: #91AA3D;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .auth-footer a:hover,
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 24px;
+    font-size: 12px;
+    font-weight: 400;
+    color: #94A3B8;
+}
+
+.account-form {
+    max-width: 390px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #E2E8F0;
+    border-radius: 9px;
+    background: #FFFFFF;
+}
+
+@media (max-width: 520px) {
+    .auth-container {
+        padding: 16px 12px;
+        align-items: flex-start;
+    }
+
+    .auth-card {
+        padding: 22px 18px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .account-form {
+        padding: 16px;
+    }
+}
