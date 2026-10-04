@@ -1,0 +1,166 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true"
+    CodeBehind="Participant.Master.cs"
+    Inherits="TechnoPlanet.User.Participant" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        <asp:ContentPlaceHolder ID="TitleContent" runat="server">
+            Participant Portal | TechnoPlanet
+        </asp:ContentPlaceHolder>
+    </title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <link href="<%= ResolveUrl("~/content/participant.css") %>"
+        rel="stylesheet" />
+
+    <asp:ContentPlaceHolder ID="PageStyles" runat="server" />
+</head>
+
+<body>
+<form id="form1" runat="server">
+
+<div class="participant-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="participant-sidebar">
+
+        <div class="sidebar-brand">
+            <div class="sidebar-logo">
+                <img src="<%= ResolveUrl("~/images/technoplanet-logo.png") %>"
+                    alt="TechnoPlanet Logo" />
+            </div>
+
+            <div class="brand-text">
+                <h2>TechnoPlanet</h2>
+                <span>Participant Portal</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section-title">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+
+            <asp:HyperLink ID="lnkDashboard" runat="server"
+                NavigateUrl="~/User/UserDashboard.aspx"
+                CssClass="nav-link">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </asp:HyperLink>
+
+            <asp:HyperLink ID="lnkEvents" runat="server"
+                NavigateUrl="~/User/ParticipantEvents.aspx"
+                CssClass="nav-link">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Browse Events</span>
+            </asp:HyperLink>
+
+            <asp:HyperLink ID="lnkRegistrations" runat="server"
+                NavigateUrl="~/User/ParticipantRegistrations.aspx"
+                CssClass="nav-link">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span>My Registrations</span>
+            </asp:HyperLink>
+
+            <asp:HyperLink ID="lnkTeams" runat="server"
+                NavigateUrl="~/User/ParticipantTeams.aspx"
+                CssClass="nav-link">
+                <i class="fa-solid fa-users"></i>
+                <span>Team Management</span>
+            </asp:HyperLink>
+
+            <asp:HyperLink ID="lnkSchedule" runat="server"
+                NavigateUrl="~/User/ParticipantSchedule.aspx"
+                CssClass="nav-link">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>My Schedule</span>
+            </asp:HyperLink>
+
+            <asp:HyperLink ID="lnkResults" runat="server"
+                NavigateUrl="~/User/ParticipantResults.aspx"
+                CssClass="nav-link">
+                <i class="fa-solid fa-trophy"></i>
+                <span>Results</span>
+            </asp:HyperLink>
+
+            <asp:HyperLink ID="lnkAnnouncements" runat="server"
+                NavigateUrl="~/User/ParticipantAnnouncements.aspx"
+                CssClass="nav-link">
+                <i class="fa-solid fa-bullhorn"></i>
+                <span>Announcements</span>
+            </asp:HyperLink>
+
+            <asp:HyperLink ID="lnkProfile" runat="server"
+                NavigateUrl="~/User/ParticipantProfile.aspx"
+                CssClass="nav-link">
+                <i class="fa-solid fa-user"></i>
+                <span>Profile</span>
+            </asp:HyperLink>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <asp:LinkButton ID="btnLogout" runat="server"
+                CssClass="logout-link"
+                OnClick="btnLogout_Click">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </asp:LinkButton>
+        </div>
+
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="participant-main">
+
+        <header class="participant-header">
+
+            <div class="header-title">
+                <asp:ContentPlaceHolder ID="HeaderTitle"
+                    runat="server">
+                    Dashboard
+                </asp:ContentPlaceHolder>
+            </div>
+
+            <div class="header-profile">
+
+                <div class="profile-avatar">
+                    <asp:Label ID="lblInitials" runat="server"
+                        Text="P" />
+                </div>
+
+                <div class="profile-info">
+                    <asp:Label ID="lblParticipantName" runat="server"
+                        CssClass="profile-name"
+                        Text="Participant" />
+
+                    <span class="profile-role">Participant</span>
+                </div>
+
+            </div>
+
+        </header>
+
+        <main class="participant-content">
+
+            <asp:ContentPlaceHolder ID="MainContent"
+                runat="server" />
+
+        </main>
+
+    </div>
+
+</div>
+
+</form>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
+
+</body>
+</html>
