@@ -281,13 +281,152 @@
 --);
 --
 --GO
+--SELECT
+--    e.EventID,
+--    e.EventName,
+--    c.CategoryName,
+--    e.EventDate,
+--    e.Venue,
+--    e.PrizePool,
+--    e.ImagePath,
+--    e.EventStatus,
+--    e.ParticipationType,
+--    e.TeamSize,
+--    e.ParticipationFee
+--FROM dbo.Events e
+--INNER JOIN dbo.EventCategories c
+--    ON e.CategoryID = c.CategoryID;
+
+--BEGIN TRANSACTION;
+--
+--UPDATE dbo.Events
+--SET Description =
+--    CASE EventID
+--
+--        WHEN 1 THEN
+--        N'Transform a given problem statement into a responsive and functional website. Showcase your creativity, frontend development skills, and ability to build interactive web experiences.'
+--
+--        WHEN 2 THEN
+--        N'Explore the world of digital design by transforming creative ideas into polished interface designs using Figma. Demonstrate your visual thinking, design consistency, and prototyping skills.'
+--
+--        WHEN 3 THEN
+--        N'Challenge your logical thinking and programming knowledge through a series of coding puzzles and problem-solving tasks. Analyze problems, develop efficient solutions, and demonstrate your coding abilities.'
+--
+--        WHEN 4 THEN
+--        N'Put your engineering creativity to the test by designing and constructing a bridge using the specified materials. Balance structural strength, stability, and efficient use of resources to meet the challenge.'
+--
+--        WHEN 5 THEN
+--        N'Turn mechanical engineering concepts into practical designs through creativity, technical thinking, and innovation. Develop a solution that demonstrates engineering principles and problem-solving ability.'
+--
+--        WHEN 6 THEN
+--        N'Explore thermal engineering through a design challenge focused on developing an effective thermal wall solution. Apply engineering concepts and creative thinking to address the given requirements.'
+--
+--        WHEN 7 THEN
+--        N'Build and operate a manually controlled robot to compete in an exciting football challenge. Combine mechanical design, control, coordination, and strategic gameplay to navigate the field.'
+--
+--        WHEN 8 THEN
+--        N'Put your robotics and control skills to the test by designing a robot capable of navigating a challenging racing track. Focus on movement, precision, speed, and effective control.'
+--
+--        WHEN 9 THEN
+--        N'Unleash your creativity by producing a short reel using AI-powered tools. Combine storytelling, visual creativity, and artificial intelligence to create engaging digital content.'
+--
+--        WHEN 10 THEN
+--        N'Build an innovative AI-powered solution by integrating APIs and intelligent technologies. Demonstrate your ability to connect services, solve practical problems, and develop useful applications.'
+--
+--    END
+--
+--WHERE EventID BETWEEN 1 AND 10;
 
 --SELECT
 --    EventID,
 --    EventName,
---    ParticipationType,
---    TeamSize,
---    ParticipationFee,
---    EventStatus
---FROM Events
+--    Description
+--FROM dbo.Events
 --ORDER BY EventID;
+
+--COMMIT TRANSACTION;
+
+--USE TechnoPlanetDB;
+--
+--CREATE TABLE Registrations
+--(
+--    RegistrationID INT IDENTITY(1,1) PRIMARY KEY,
+--
+--    EventID INT NOT NULL,
+--
+--    TeamName NVARCHAR(100) NULL,
+--
+--    RegistrationDate DATETIME NOT NULL
+--        DEFAULT GETDATE(),
+--
+--    RegistrationStatus NVARCHAR(20) NOT NULL
+--        DEFAULT 'Registered',
+--
+--    CONSTRAINT FK_Registrations_Events
+--        FOREIGN KEY (EventID)
+--        REFERENCES Events(EventID)
+--);
+
+--CREATE TABLE TeamMembers
+--(
+--    MemberID INT IDENTITY(1,1) PRIMARY KEY,
+--
+--    RegistrationID INT NOT NULL,
+--
+--    StudentName NVARCHAR(100) NOT NULL,
+--
+--    EnrollmentNo NVARCHAR(30) NOT NULL,
+--
+--    Email NVARCHAR(100) NOT NULL,
+--
+--    Phone NVARCHAR(15) NOT NULL,
+--
+--    CollegeName NVARCHAR(150) NOT NULL,
+--
+--    IsLeader BIT NOT NULL DEFAULT 0,
+--
+--    CONSTRAINT FK_TeamMembers_Registrations
+--        FOREIGN KEY (RegistrationID)
+--        REFERENCES Registrations(RegistrationID)
+--);
+
+--SELECT
+--    TABLE_NAME,
+--    COLUMN_NAME,
+--    DATA_TYPE,
+--    IS_NULLABLE
+--FROM INFORMATION_SCHEMA.COLUMNS
+--WHERE TABLE_NAME IN ('Registrations', 'TeamMembers')
+--ORDER BY TABLE_NAME, ORDINAL_POSITION;
+
+--SELECT
+--    r.RegistrationID,
+--    e.EventName,
+--    r.TeamName,
+--    r.RegistrationDate,
+--    r.RegistrationStatus,
+--    tm.StudentName,
+--    tm.EnrollmentNo,
+--    tm.Email,
+--    tm.Phone,
+--    tm.CollegeName,
+--    tm.IsLeader
+--FROM Registrations r
+--INNER JOIN TeamMembers tm
+--    ON r.RegistrationID = tm.RegistrationID
+--INNER JOIN Events e
+--    ON r.EventID = e.EventID
+--WHERE tm.EnrollmentNo = '24SOECE11010';
+
+SELECT
+    r.RegistrationID,
+    r.EventID,
+    r.TeamName,
+    r.RegistrationStatus,
+    tm.StudentName,
+    tm.EnrollmentNo,
+    tm.IsLeader
+FROM Registrations r
+INNER JOIN TeamMembers tm
+    ON r.RegistrationID = tm.RegistrationID
+ORDER BY r.RegistrationID DESC, tm.MemberID;

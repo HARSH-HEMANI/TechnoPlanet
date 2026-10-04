@@ -67,24 +67,169 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="About.aspx" />
+    <Content Include="AdminAnnouncements.aspx" />
+    <Content Include="AdminCategories.aspx" />
+    <Content Include="AdminDashboard.aspx" />
+    <Content Include="AdminEvents.aspx" />
+    <Content Include="AdminParticipants.aspx" />
+    <Content Include="AdminRegistrations.aspx" />
+    <Content Include="AdminResults.aspx" />
+    <Content Include="AdminSettings.aspx" />
+    <Content Include="AdminSponsors.aspx" />
+    <Content Include="AdminTeams.aspx" />
+    <Content Include="Contact.aspx" />
+    <Content Include="content\about.css" />
+    <Content Include="content\admin-announcements.css" />
+    <Content Include="content\admin-categories.css" />
+    <Content Include="content\admin-events.css" />
+    <Content Include="content\admin-participants.css" />
+    <Content Include="content\admin-registrations.css" />
+    <Content Include="content\admin-results.css" />
+    <Content Include="content\admin-settings.css" />
+    <Content Include="content\admin-sponsors.css" />
+    <Content Include="content\admin-teams.css" />
+    <Content Include="content\admin.css" />
     <Content Include="content\common.css" />
+    <Content Include="content\contact.css" />
+    <Content Include="content\event-details.css" />
     <Content Include="content\events.css" />
     <Content Include="content\home.css" />
+    <Content Include="content\login.css" />
+    <Content Include="content\my-registrations.css" />
+    <Content Include="content\participant-events.css" />
+    <Content Include="content\participant.css" />
+    <Content Include="content\registration-auth.css" />
+    <Content Include="content\registration.css" />
+    <Content Include="content\results.css" />
+    <Content Include="content\team-management.css" />
+    <Content Include="content\user-dashboard.css" />
     <Content Include="default.aspx" />
+    <Content Include="EventDetails.aspx" />
     <Content Include="Events.aspx" />
     <Content Include="Global.asax" />
     <Content Include="images\rku-logo.png" />
     <Content Include="images\technoplanet-logo.png" />
     <Content Include="images\technoplanet-logo1.png" />
+    <Content Include="Login.aspx" />
+    <Content Include="RegisterEvent.aspx" />
+    <Content Include="Results.aspx" />
+    <Content Include="UserRegister.aspx" />
+    <Content Include="User\Announcements.aspx" />
+    <Content Include="User\MyRegistrations.aspx" />
+    <Content Include="User\MySchedule.aspx" />
+    <Content Include="User\ParticipantEvents.aspx" />
+    <Content Include="User\Profile.aspx" />
+    <Content Include="User\Results.aspx" />
+    <Content Include="User\TeamManagement.aspx" />
+    <Content Include="User\UserDashboard.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="About.aspx.cs">
+      <DependentUpon>About.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="About.aspx.designer.cs">
+      <DependentUpon>About.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin.Master.cs">
+      <DependentUpon>Admin.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin.Master.designer.cs">
+      <DependentUpon>Admin.Master</DependentUpon>
+    </Compile>
+    <Compile Include="AdminAnnouncements.aspx.cs">
+      <DependentUpon>AdminAnnouncements.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdminAnnouncements.aspx.designer.cs">
+      <DependentUpon>AdminAnnouncements.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdminCategories.aspx.cs">
+      <DependentUpon>AdminCategories.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdminCategories.aspx.designer.cs">
+      <DependentUpon>AdminCategories.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdminDashboard.aspx.cs">
+      <DependentUpon>AdminDashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdminDashboard.aspx.designer.cs">
+      <DependentUpon>AdminDashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdminEvents.aspx.cs">
+      <DependentUpon>AdminEvents.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdminEvents.aspx.designer.cs">
+      <DependentUpon>AdminEvents.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdminParticipants.aspx.cs">
+      <DependentUpon>AdminParticipants.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdminParticipants.aspx.designer.cs">
+      <DependentUpon>AdminParticipants.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdminRegistrations.aspx.cs">
+      <DependentUpon>AdminRegistrations.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdminRegistrations.aspx.designer.cs">
+      <DependentUpon>AdminRegistrations.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdminResults.aspx.cs">
+      <DependentUpon>AdminResults.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdminResults.aspx.designer.cs">
+      <DependentUpon>AdminResults.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdminSettings.aspx.cs">
+      <DependentUpon>AdminSettings.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdminSettings.aspx.designer.cs">
+      <DependentUpon>AdminSettings.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdminSponsors.aspx.cs">
+      <DependentUpon>AdminSponsors.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdminSponsors.aspx.designer.cs">
+      <DependentUpon>AdminSponsors.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdminTeams.aspx.cs">
+      <DependentUpon>AdminTeams.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdminTeams.aspx.designer.cs">
+      <DependentUpon>AdminTeams.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Contact.aspx.cs">
+      <DependentUpon>Contact.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Contact.aspx.designer.cs">
+      <DependentUpon>Contact.aspx</DependentUpon>
+    </Compile>
     <Compile Include="default.aspx.cs">
       <DependentUpon>default.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="default.aspx.designer.cs">
       <DependentUpon>default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="EventDetails.aspx.cs">
+      <DependentUpon>EventDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="EventDetails.aspx.designer.cs">
+      <DependentUpon>EventDetails.aspx</DependentUpon>
     </Compile>
     <Compile Include="Events.aspx.cs">
       <DependentUpon>Events.aspx</DependentUpon>
@@ -96,7 +241,29 @@
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Login.aspx.designer.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PasswordHasher.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RegisterEvent.aspx.cs">
+      <DependentUpon>RegisterEvent.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RegisterEvent.aspx.designer.cs">
+      <DependentUpon>RegisterEvent.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Results.aspx.cs">
+      <DependentUpon>Results.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Results.aspx.designer.cs">
+      <DependentUpon>Results.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Site1.Master.cs">
       <DependentUpon>Site1.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -104,10 +271,82 @@
     <Compile Include="Site1.Master.designer.cs">
       <DependentUpon>Site1.Master</DependentUpon>
     </Compile>
+    <Compile Include="UserRegister.aspx.cs">
+      <DependentUpon>UserRegister.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserRegister.aspx.designer.cs">
+      <DependentUpon>UserRegister.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\Announcements.aspx.cs">
+      <DependentUpon>Announcements.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\Announcements.aspx.designer.cs">
+      <DependentUpon>Announcements.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\MyRegistrations.aspx.cs">
+      <DependentUpon>MyRegistrations.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\MyRegistrations.aspx.designer.cs">
+      <DependentUpon>MyRegistrations.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\MySchedule.aspx.cs">
+      <DependentUpon>MySchedule.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\MySchedule.aspx.designer.cs">
+      <DependentUpon>MySchedule.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\Participant.Master.cs">
+      <DependentUpon>Participant.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\Participant.Master.designer.cs">
+      <DependentUpon>Participant.Master</DependentUpon>
+    </Compile>
+    <Compile Include="User\ParticipantEvents.aspx.cs">
+      <DependentUpon>ParticipantEvents.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\ParticipantEvents.aspx.designer.cs">
+      <DependentUpon>ParticipantEvents.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\Profile.aspx.cs">
+      <DependentUpon>Profile.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\Profile.aspx.designer.cs">
+      <DependentUpon>Profile.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\Results.aspx.cs">
+      <DependentUpon>Results.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\Results.aspx.designer.cs">
+      <DependentUpon>Results.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\TeamManagement.aspx.cs">
+      <DependentUpon>TeamManagement.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\TeamManagement.aspx.designer.cs">
+      <DependentUpon>TeamManagement.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\UserDashboard.aspx.cs">
+      <DependentUpon>UserDashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\UserDashboard.aspx.designer.cs">
+      <DependentUpon>UserDashboard.aspx</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Admin.Master" />
     <None Include="packages.config" />
     <Content Include="Site1.Master" />
+    <Content Include="User\Participant.Master" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
