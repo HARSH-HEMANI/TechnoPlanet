@@ -62,14 +62,14 @@
             </asp:HyperLink>
 
             <asp:HyperLink ID="lnkRegistrations" runat="server"
-                NavigateUrl="~/User/ParticipantRegistrations.aspx"
+                NavigateUrl="~/User/MyRegistrations.aspx"
                 CssClass="nav-link">
                 <i class="fa-solid fa-clipboard-list"></i>
                 <span>My Registrations</span>
             </asp:HyperLink>
 
             <asp:HyperLink ID="lnkTeams" runat="server"
-                NavigateUrl="~/User/ParticipantTeams.aspx"
+                NavigateUrl="~/User/TeamManagement.aspx"
                 CssClass="nav-link">
                 <i class="fa-solid fa-users"></i>
                 <span>Team Management</span>
