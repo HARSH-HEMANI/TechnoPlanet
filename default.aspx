@@ -423,7 +423,7 @@
 
             <div class="cta-buttons">
 
-                <a href="Register.aspx" class="cta-btn-primary">Register Now
+                <a href="UserRegister.aspx" class="cta-btn-primary">Register Now
                 </a>
 
                 <a href="Contact.aspx" class="cta-btn-secondary">Contact Us

@@ -103,7 +103,7 @@
                     <a href="<%= ResolveUrl("~/Login.aspx") %>"
                         class="btn-login">Login</a>
 
-                    <a href="<%= ResolveUrl("~/Register.aspx") %>"
+                    <a href="<%= ResolveUrl("~/UserRegister.aspx") %>"
                         class="btn-register">Register</a>
 
                 </div>
