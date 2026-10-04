@@ -53,7 +53,7 @@
             <!-- Buttons -->
             <div class="hero-buttons">
                 <a href="Events.aspx" class="hero-btn primary">Explore Events →</a>
-                <a href="Register.aspx" class="hero-btn secondary">Register Now</a>
+                <a href="UserRegister.aspx" class="hero-btn secondary">Register Now</a>
             </div>
         </div>
     </section>
