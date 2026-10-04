@@ -1,0 +1,296 @@
+﻿
+/* =========================================
+   TECHNOPLANET 2026 - ABOUT PAGE
+========================================= */
+
+.about-page {
+    color: #1e293b;
+    background: #f8fafc;
+}
+
+/* HERO SECTION */
+
+.about-hero {
+    text-align: center;
+    padding: 65px 20px;
+    background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+}
+
+.about-tag {
+    display: inline-block;
+    background: #ecfccb;
+    color: #4d7c0f;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.about-hero h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    margin: 0 0 16px;
+}
+
+    .about-hero h1 span {
+        color: #84a83b;
+    }
+
+.about-hero p {
+    max-width: 650px;
+    margin: auto;
+    color: #64748b;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* MAIN CONTAINER */
+
+.about-container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 55px 20px;
+}
+
+/* MISSION AND VISION */
+
+.mission-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.mission-card {
+    background: #fff;
+    padding: 28px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    border-left: 4px solid #84a83b;
+}
+
+    .mission-card.vision {
+        border-left-color: #06b6d4;
+    }
+
+    .mission-card h3 {
+        font-size: 17px;
+        margin: 0 0 12px;
+        font-weight: 700;
+    }
+
+    .mission-card p {
+        color: #64748b;
+        font-size: 13px;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+/* SECTION HEADING */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+    .section-heading h2 {
+        font-size: 26px;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .section-heading p {
+        color: #64748b;
+        font-size: 14px;
+    }
+
+/* OBJECTIVES */
+
+.objectives-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 65px;
+}
+
+.objective-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 22px 18px;
+}
+
+    .objective-card h4 {
+        font-size: 14px;
+        font-weight: 700;
+        margin: 0 0 10px;
+    }
+
+    .objective-card p {
+        font-size: 12px;
+        color: #64748b;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+/* WHY PARTICIPATE */
+
+.why-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+    margin-top: 65px;
+}
+
+.why-content h2 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.why-content > p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.benefit-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.benefit-item {
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.6;
+}
+
+    .benefit-item span {
+        color: #84a83b;
+        font-weight: 800;
+        margin-right: 5px;
+    }
+
+.about-btn {
+    display: inline-block;
+    background: #84a83b;
+    color: #fff !important;
+    padding: 11px 20px;
+    border-radius: 6px;
+    text-decoration: none !important;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background .2s ease;
+}
+
+    .about-btn:hover {
+        background: #6d8d2c;
+    }
+
+.why-image {
+    width: 100%;
+    height: 310px;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #e2e8f0;
+}
+
+/* ORGANIZING COMMITTEE */
+
+.committee-section {
+    margin-top: 75px;
+}
+
+.committee-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.committee-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 20px 12px;
+    text-align: center;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+    .committee-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(15, 23, 42, .07);
+    }
+
+.committee-avatar {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: #f0fdf4;
+    color: #65a30d;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.committee-card h4 {
+    font-size: 16px;
+    margin: 0 0 5px;
+    font-weight: 700;
+}
+
+.committee-card p {
+    color: #84a83b;
+    font-size: 14px;
+    margin: 0 0 8px;
+}
+
+.committee-card small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .objectives-grid,
+    .committee-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .why-section {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .mission-grid,
+    .objectives-grid,
+    .committee-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-container {
+        padding: 40px 16px;
+    }
+
+    .about-hero {
+        padding: 48px 16px;
+    }
+
+    .benefit-list {
+        grid-template-columns: 1fr;
+    }
+
+    .why-image {
+        height: 230px;
+    }
+}
