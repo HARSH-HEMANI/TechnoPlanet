@@ -83,14 +83,14 @@
             </asp:HyperLink>
 
             <asp:HyperLink ID="lnkResults" runat="server"
-                NavigateUrl="~/User/ParticipantResults.aspx"
+                NavigateUrl="~/User/Results.aspx"
                 CssClass="nav-link">
                 <i class="fa-solid fa-trophy"></i>
                 <span>Results</span>
             </asp:HyperLink>
 
             <asp:HyperLink ID="lnkAnnouncements" runat="server"
-                NavigateUrl="~/User/ParticipantAnnouncements.aspx"
+                NavigateUrl="~/User/Announcements.aspx"
                 CssClass="nav-link">
                 <i class="fa-solid fa-bullhorn"></i>
                 <span>Announcements</span>
