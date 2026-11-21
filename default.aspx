@@ -75,10 +75,10 @@
                 <!-- CODESTORM -->
                 <article class="event-card">
                     <div class="event-image-wrapper">
-                        <img src="<%= ResolveUrl("~/images/codestorm.png") %>" alt="CodeStorm event" class="event-image" />
+                        <img src="<%= ResolveUrl("~/images/code2web.png") %>" alt="Code2Web event" class="event-image" />
                     </div>
                     <div class="event-card-body">
-                        <h3 class="event-title">CodeStorm 2026</h3>
+                        <h3 class="event-title">Code2Web 2026</h3>
                         <div class="event-info">
                             <p>Sep 15, 2026</p>
                             <p>Lab Block A</p>
@@ -91,11 +91,11 @@
                 <!-- INNOVATETON -->
                 <article class="event-card">
                     <div class="event-image-wrapper">
-                        <img src="<%= ResolveUrl("~/images/innovateton.png") %>" alt="InnovateTon event" class="event-image" />
+                        <img src="<%= ResolveUrl("~/images/mechnovate.png") %>" alt="Mechnovate event" class="event-image" />
                     </div>
 
                     <div class="event-card-body">
-                        <h3 class="event-title">InnovateTon</h3>
+                        <h3 class="event-title">Mechnovate</h3>
                         <div class="event-info">
                             <p>Mar 16, 2025</p>
                             <p>Innovation Hub</p>
@@ -108,11 +108,11 @@
                 <!-- ROBOWARS -->
                 <article class="event-card">
                     <div class="event-image-wrapper">
-                        <img src="<%= ResolveUrl("~/images/robowars.png") %>" alt="RoboWars event" class="event-image" />
+                        <img src="<%= ResolveUrl("~/images/robofootball.png") %>" alt="RoboFootball event" class="event-image" />
                     </div>
 
                     <div class="event-card-body">
-                        <h3 class="event-title">RoboWars 5.0
+                        <h3 class="event-title">RoboFootball 5.0
                         </h3>
                         <div class="event-info">
                             <p>Mar 17, 2025</p>
