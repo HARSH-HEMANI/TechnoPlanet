@@ -290,12 +290,21 @@
                     </div>
                 </asp:Panel>
 
-                <asp:Button ID="btnSubmitRegistration"
-                    runat="server"
-                    Text="Submit Registration"
-                    CssClass="submit-registration-btn"
-                    ValidationGroup="Registration"
-                    OnClick="btnSubmitRegistration_Click" />
+                <div class="registration-actions">
+
+                    <a href="Events.aspx" class="back-registration-btn">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Back
+    </a>
+
+                    <asp:Button ID="btnSubmitRegistration"
+                        runat="server"
+                        Text="Submit Registration"
+                        CssClass="submit-registration-btn"
+                        ValidationGroup="Registration"
+                        OnClick="btnSubmitRegistration_Click" />
+
+                </div>
 
             </div>
 
