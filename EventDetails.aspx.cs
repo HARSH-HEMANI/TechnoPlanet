@@ -10,10 +10,30 @@ namespace TechnoPlanet
               Initial Catalog=TechnoPlanetDB;
               Integrated Security=True;";
 
+        protected void Page_PreInit(object sender, EventArgs e)
+        {
+            if (Session["UserID"] != null && Session["UserRole"] != null)
+            {
+                string role = Session["UserRole"].ToString();
+                if (role == "Student" || role == "Coordinator")
+                {
+                    this.MasterPageFile = "~/User/Participant.Master";
+                }
+            }
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
+                // Set Back links based on login state
+                string backUrl = (Session["UserID"] != null)
+                    ? ResolveUrl("~/User/ParticipantEvents.aspx")
+                    : ResolveUrl("~/Events.aspx");
+
+                lnkBack.NavigateUrl = backUrl;
+                lnkNotFoundBack.NavigateUrl = backUrl;
+
                 LoadEventDetails();
             }
         }
@@ -122,8 +142,9 @@ namespace TechnoPlanet
                             {
                                 imgEvent.ImageUrl =
                                     ResolveUrl("~/" +
-                                    imagePath.TrimStart('/'));
+                                    imagePath.TrimStart('~', '/'));
                             }
+
                             lnkRegister.NavigateUrl = ResolveUrl("~/RegisterEvent.aspx?EventID=" + eventId);
                             pnlEventDetails.Visible = true;
                             pnlNotFound.Visible = false;

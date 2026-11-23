@@ -69,6 +69,15 @@ namespace TechnoPlanet
         protected global::System.Web.UI.WebControls.Label lblDescription;
 
         /// <summary>
+        /// lnkBack control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HyperLink lnkBack;
+
+        /// <summary>
         /// lblDate control.
         /// </summary>
         /// <remarks>
@@ -139,5 +148,14 @@ namespace TechnoPlanet
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlNotFound;
+
+        /// <summary>
+        /// lnkNotFoundBack control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HyperLink lnkNotFoundBack;
     }
 }

@@ -75,10 +75,11 @@
 
                     </div>
 
-                    <a href="Events.aspx" class="back-btn">
-                        <i class="fa-solid fa-arrow-left"></i>
-                        Back to Events
-        </a>
+                    <!-- Inside pnlEventDetails -->
+                    <asp:HyperLink ID="lnkBack" runat="server" CssClass="back-btn" NavigateUrl="~/Events.aspx">
+    <i class="fa-solid fa-arrow-left"></i>
+    Back to Events
+                    </asp:HyperLink>
 
                 </div>
 
@@ -202,8 +203,10 @@
 
             <p>The requested event could not be found.</p>
 
-            <a href="Events.aspx" class="back-btn">Back to Events
-            </a>
+            <!-- Inside pnlNotFound -->
+<asp:HyperLink ID="lnkNotFoundBack" runat="server" CssClass="back-btn" NavigateUrl="~/Events.aspx">
+    Back to Events
+</asp:HyperLink>
 
         </asp:Panel>
 
