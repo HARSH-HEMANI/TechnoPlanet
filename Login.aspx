@@ -153,7 +153,7 @@
                 </div>
 
                 <p class="modal-subtitle">
-                    Enter your registered participant email and choose a new password.
+                    Enter your registered email address and choose a new password.
                 </p>
 
                 <asp:Label

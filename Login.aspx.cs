@@ -102,6 +102,7 @@ namespace TechnoPlanet
 
             string email = txtResetEmail.Text.Trim();
             string newPassword = txtNewPassword.Text;
+            string selectedRole = rblLoginRole.SelectedValue; // "Student" or "Admin"
 
             // Hash the new password using your existing PasswordHasher class
             string newPasswordHash = PasswordHasher.HashPassword(newPassword);
@@ -112,13 +113,14 @@ namespace TechnoPlanet
                     UPDATE dbo.Users
                     SET PasswordHash = @PasswordHash
                     WHERE Email = @Email 
-                      AND UserRole = 'Student' 
+                      AND UserRole = @UserRole 
                       AND IsActive = 1";
 
                 using (SqlCommand cmd = new SqlCommand(updateQuery, con))
                 {
                     cmd.Parameters.Add("@PasswordHash", SqlDbType.NVarChar, 255).Value = newPasswordHash;
                     cmd.Parameters.Add("@Email", SqlDbType.NVarChar, 100).Value = email;
+                    cmd.Parameters.Add("@UserRole", SqlDbType.NVarChar, 50).Value = selectedRole;
 
                     con.Open();
                     int rowsAffected = cmd.ExecuteNonQuery();
@@ -139,7 +141,8 @@ namespace TechnoPlanet
                     }
                     else
                     {
-                        lblResetMessage.Text = "No active participant account found with this email.";
+                        string roleLabel = selectedRole == "Admin" ? "admin" : "participant";
+                        lblResetMessage.Text = $"No active {roleLabel} account found with this email.";
                         lblResetMessage.Visible = true;
                         KeepModalOpen();
                     }
@@ -156,7 +159,7 @@ namespace TechnoPlanet
         private void ApplyRoleSettings()
         {
             bool isParticipant = rblLoginRole.SelectedValue == "Student";
-            pnlForgotPassword.Visible = isParticipant;
+            pnlForgotPassword.Visible = true;
             pnlRegisterPrompt.Visible = isParticipant;
         }
 
