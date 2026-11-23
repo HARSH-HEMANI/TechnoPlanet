@@ -321,6 +321,15 @@ namespace TechnoPlanet
         protected global::System.Web.UI.WebControls.TextBox txtMember4College;
 
         /// <summary>
+        /// lnkBackRegistration control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HyperLink lnkBackRegistration;
+
+        /// <summary>
         /// btnSubmitRegistration control.
         /// </summary>
         /// <remarks>
@@ -355,6 +364,15 @@ namespace TechnoPlanet
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblSuccessHeaderEvent;
+
+        /// <summary>
+        /// lnkModalClose control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HyperLink lnkModalClose;
 
         /// <summary>
         /// lblSuccessMessageEvent control.
@@ -409,5 +427,14 @@ namespace TechnoPlanet
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label lblSuccessFee;
+
+        /// <summary>
+        /// lnkModalDone control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HyperLink lnkModalDone;
     }
 }

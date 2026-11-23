@@ -27,12 +27,43 @@ namespace TechnoPlanet
             public string College { get; set; }
         }
 
+        protected void Page_PreInit(object sender, EventArgs e)
+        {
+            if (Session["UserID"] != null && Session["UserRole"] != null)
+            {
+                string role = Session["UserRole"].ToString();
+                if (role == "Student" || role == "Coordinator")
+                {
+                    this.MasterPageFile = "~/User/Participant.Master";
+                }
+            }
+        }
+
         // Runs when the page is loaded.
         // IsPostBack prevents reloading event information when the form is submitted.
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
+                bool isLoggedIn = Session["UserID"] != null;
+                string eventsUrl = isLoggedIn
+                    ? ResolveUrl("~/User/ParticipantEvents.aspx")
+                    : ResolveUrl("~/Events.aspx");
+
+                lnkBackRegistration.NavigateUrl = eventsUrl;
+                lnkModalClose.NavigateUrl = eventsUrl;
+                lnkModalDone.NavigateUrl = eventsUrl;
+
+                // Optional: Auto-fill leader name & email for logged-in participants
+                if (isLoggedIn)
+                {
+                    if (Session["FullName"] != null)
+                        txtStudentName.Text = Session["FullName"].ToString();
+
+                    if (Session["Email"] != null)
+                        txtEmail.Text = Session["Email"].ToString();
+                }
+
                 LoadSelectedEvent();
             }
         }

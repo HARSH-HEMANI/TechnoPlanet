@@ -20,6 +20,7 @@
 
 </asp:Content>
 
+
 <asp:Content ID="MainContent"
     ContentPlaceHolderID="MainContent"
     runat="server">
@@ -292,10 +293,13 @@
 
                 <div class="registration-actions">
 
-                    <a href="Events.aspx" class="back-registration-btn">
+                    <asp:HyperLink ID="lnkBackRegistration"
+                        runat="server"
+                        NavigateUrl="~/Events.aspx"
+                        CssClass="back-registration-btn">
                         <i class="fa-solid fa-arrow-left"></i>
                         Back
-    </a>
+                    </asp:HyperLink>
 
                     <asp:Button ID="btnSubmitRegistration"
                         runat="server"
@@ -335,10 +339,13 @@
                     </div>
                 </div>
 
-                <a href="Events.aspx" class="close-modal"
+                <asp:HyperLink ID="lnkModalClose"
+                    runat="server"
+                    NavigateUrl="~/Events.aspx"
+                    CssClass="close-modal"
                     aria-label="Close">
                     <i class="fa-solid fa-xmark"></i>
-                </a>
+                </asp:HyperLink>
             </div>
 
             <!-- Success Content -->
@@ -407,8 +414,12 @@
 
                 </div>
 
-                <a href="Events.aspx" class="done-button">Done
-            </a>
+                <asp:HyperLink ID="lnkModalDone"
+                    runat="server"
+                    NavigateUrl="~/Events.aspx"
+                    CssClass="done-button">
+                    Done
+                </asp:HyperLink>
 
             </div>
 
