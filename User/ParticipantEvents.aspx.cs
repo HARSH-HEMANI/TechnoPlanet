@@ -96,5 +96,36 @@ namespace TechnoPlanet.User
         {
             LoadEvents();
         }
+
+        protected string GetEventImageUrl(object imagePathObj, object eventNameObj)
+        {
+            string path = Convert.ToString(imagePathObj)?.Trim();
+
+            if (!string.IsNullOrEmpty(path))
+            {
+                if (path.StartsWith("http", StringComparison.OrdinalIgnoreCase))
+                    return path;
+
+                // Strip leading "../", "~/", or "/" and force root-relative "~/"
+                path = path.Replace("../", "").TrimStart('~', '/');
+                return ResolveUrl("~/" + path);
+            }
+
+            // Fallback mapping if ImagePath is NULL/empty in database
+            string name = (Convert.ToString(eventNameObj) ?? "").ToLowerInvariant();
+
+            if (name.Contains("code2web")) return ResolveUrl("~/images/code2web.png");
+            if (name.Contains("figma")) return ResolveUrl("~/images/figmaagnite.png");
+            if (name.Contains("code cracker")) return ResolveUrl("~/images/codecracker.png");
+            if (name.Contains("bridge")) return ResolveUrl("~/images/bridgeomania.png");
+            if (name.Contains("mechnovate")) return ResolveUrl("~/images/mechnovate.png");
+            if (name.Contains("thermonova")) return ResolveUrl("~/images/thermonova.png");
+            if (name.Contains("robo")) return ResolveUrl("~/images/robofootball.png");
+            if (name.Contains("speed")) return ResolveUrl("~/images/speedracer.png");
+            if (name.Contains("reel")) return ResolveUrl("~/images/aireelhack.png");
+            if (name.Contains("apix") || name.Contains("api")) return ResolveUrl("~/images/apix.png");
+
+            return ResolveUrl("~/images/technoplanet-logo.png");
+        }
     }
 }

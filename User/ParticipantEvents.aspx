@@ -1,5 +1,4 @@
-﻿
-<%@ Page Title="Browse Events"
+﻿<%@ Page Title="Browse Events"
     Language="C#"
     MasterPageFile="~/User/Participant.Master"
     AutoEventWireup="true"
@@ -16,7 +15,7 @@
     ContentPlaceHolderID="PageStyles"
     runat="server">
     <link href="../content/participant-events.css"
-          rel="stylesheet" />
+        rel="stylesheet" />
 </asp:Content>
 
 <asp:Content ID="HeaderTitle"
@@ -38,6 +37,7 @@
                 <h1>Explore Events</h1>
                 <p>
                     Discover exciting events and find your next challenge.
+               
                 </p>
             </div>
         </div>
@@ -87,9 +87,10 @@
                         <div class="event-image-wrapper">
 
                             <img
-                                src='<%# ResolveUrl(Convert.ToString(Eval("ImagePath"))) %>'
-                                alt="Event Image"
-                                class="event-image" />
+                                src='<%# GetEventImageUrl(Eval("ImagePath"), Eval("EventName")) %>'
+                                alt='<%#: Eval("EventName") %>'
+                                class="event-image"
+                                onerror="this.onerror=null; this.src='<%= ResolveUrl("~/images/technoplanet-logo.png") %>';" />
 
                             <span class="event-category">
                                 <%#: Eval("CategoryName") %>
@@ -127,8 +128,8 @@
 
                                 <div>
                                     <i class="fa-solid fa-trophy"></i>
-                                    <span>
-                                        Prize Pool:
+                                    <span>Prize Pool:
+                                       
                                         <%# Eval("PrizePool", "{0:C0}") %>
                                     </span>
                                 </div>
@@ -139,8 +140,8 @@
 
                                 <a
                                     class="event-details-btn"
-                                    href='<%# ResolveUrl("~/EventDetails.aspx?EventID=" + Eval("EventID")) %>'>
-                                    View Details
+                                    href='<%# ResolveUrl("~/EventDetails.aspx?EventID=" + Eval("EventID")) %>'>View Details
+                                   
                                     <i class="fa-solid fa-arrow-right"></i>
                                 </a>
 
@@ -170,6 +171,7 @@
 
             <p>
                 There are currently no events available in this category.
+           
             </p>
 
         </asp:Panel>
